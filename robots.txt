@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://timxintin.github.io/cv/sitemap.xml
