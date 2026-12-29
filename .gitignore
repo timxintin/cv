@@ -1,3 +1,10 @@
 個人履歷網站.html
+cloudflared*
+*.log
+*.tmp
+*.png
+*.jpg
+*.jpeg
+*.webp
 .DS_Store
 Thumbs.db
