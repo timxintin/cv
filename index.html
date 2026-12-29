@@ -85,27 +85,29 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .55s ease,color .25s ease}
-  body[data-section="education"]{--bg:#f4f7fb}
-  body[data-section="languages"]{--bg:#f2f6fa}
+  @property --shimmer{syntax:"<angle>";initial-value:0deg;inherits:false}
+  @keyframes shimmerSpin{to{--shimmer:360deg}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .65s ease,color .25s ease}
+  body[data-section="education"]{--bg:#eef3fa}
+  body[data-section="languages"]{--bg:#e9f0f8}
   body[data-section="experience"]{--bg:#f8fafc}
-  body[data-section="projects"]{--bg:#f3f6fb}
-  body[data-section="awards"]{--bg:#f6f8fb}
-  body[data-section="contact"]{--bg:#f1f5f9}
+  body[data-section="projects"]{--bg:#edf2f9}
+  body[data-section="awards"]{--bg:#f4f7fb}
+  body[data-section="contact"]{--bg:#e8eef6}
   @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]) body[data-section="education"]{--bg:#0c1320}
-    :root:not([data-theme="light"]) body[data-section="languages"]{--bg:#0b141e}
-    :root:not([data-theme="light"]) body[data-section="experience"]{--bg:#0b111a}
-    :root:not([data-theme="light"]) body[data-section="projects"]{--bg:#0d1422}
-    :root:not([data-theme="light"]) body[data-section="awards"]{--bg:#0c121d}
-    :root:not([data-theme="light"]) body[data-section="contact"]{--bg:#090f18}
+    :root:not([data-theme="light"]) body[data-section="education"]{--bg:#0d1526}
+    :root:not([data-theme="light"]) body[data-section="languages"]{--bg:#091722}
+    :root:not([data-theme="light"]) body[data-section="experience"]{--bg:#0b0f17}
+    :root:not([data-theme="light"]) body[data-section="projects"]{--bg:#0e1628}
+    :root:not([data-theme="light"]) body[data-section="awards"]{--bg:#0c1320}
+    :root:not([data-theme="light"]) body[data-section="contact"]{--bg:#070b12}
   }
-  :root[data-theme="dark"] body[data-section="education"]{--bg:#0c1320}
-  :root[data-theme="dark"] body[data-section="languages"]{--bg:#0b141e}
-  :root[data-theme="dark"] body[data-section="experience"]{--bg:#0b111a}
-  :root[data-theme="dark"] body[data-section="projects"]{--bg:#0d1422}
-  :root[data-theme="dark"] body[data-section="awards"]{--bg:#0c121d}
-  :root[data-theme="dark"] body[data-section="contact"]{--bg:#090f18}
+  :root[data-theme="dark"] body[data-section="education"]{--bg:#0d1526}
+  :root[data-theme="dark"] body[data-section="languages"]{--bg:#091722}
+  :root[data-theme="dark"] body[data-section="experience"]{--bg:#0b0f17}
+  :root[data-theme="dark"] body[data-section="projects"]{--bg:#0e1628}
+  :root[data-theme="dark"] body[data-section="awards"]{--bg:#0c1320}
+  :root[data-theme="dark"] body[data-section="contact"]{--bg:#070b12}
   .skip-link{position:fixed;left:16px;top:-60px;z-index:120;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;transition:top .2s}
   .skip-link:focus{top:12px}
   ::selection{background:var(--accent);color:#fff}
@@ -173,6 +175,23 @@
   .lang-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
   .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);transition:background .5s}
 
+  /* ---------- subtle static film grain overlay (zero animation cost) ---------- */
+  .grain-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.032;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ---------- scroll-scrubbed marquee divider (uses ONLY existing section titles) ---------- */
+  .marquee-strip{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin:18px 0 0;background:color-mix(in srgb,var(--surface) 65%,transparent);user-select:none}
+  .marquee-track{display:flex;gap:34px;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);transform:translateX(calc(var(--scroll-p,0)*-340px));will-change:transform}
+  .marquee-track b{color:var(--gold);font-weight:500}
+
+  /* ---------- hero WebGL / Canvas dynamic flow background ---------- */
+  .hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.78}
+
+  /* ---------- 3D tilt + specular glare + conic border shimmer (desktop hover) ---------- */
+  .tilt-card{position:relative;transform-style:preserve-3d;will-change:transform}
+  .tilt-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(320px circle at var(--gx,-200px) var(--gy,-200px),rgba(255,255,255,.22),color-mix(in srgb,var(--accent) 10%,transparent) 42%,transparent 72%);opacity:0;transition:opacity .25s ease}
+  .tilt-card:hover::before{opacity:1}
+  .tilt-card:hover{border-color:transparent!important;background-image:linear-gradient(var(--surface),var(--surface)),conic-gradient(from var(--shimmer),var(--accent),var(--gold),color-mix(in srgb,var(--accent) 30%,var(--line)),var(--accent));background-origin:border-box;background-clip:padding-box,border-box;animation:shimmerSpin 3.2s linear infinite}
+
   /* ---------- subtle architectural edge vignette (Kurogane-inspired depth) ---------- */
   .page-vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 42%,transparent 52%,color-mix(in srgb,var(--ink) 4.5%,transparent) 100%)}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .page-vignette{background:radial-gradient(circle at 50% 42%,transparent 44%,rgba(0,0,0,.38) 100%)}}
@@ -235,43 +254,34 @@
   html.js-anim .reveal:not(.in){opacity:0;transform:translateY(20px)}
   .reveal.in{opacity:1;transform:none}
 
-  /* ---------- 01 education : scroll-growing timeline + 3D card flip + clip-reveal ---------- */
-  .edu-stage{display:grid;grid-template-columns:minmax(220px,3.2fr) 8.8fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:26px}
-  .edu-pin{position:sticky;top:92px}
-  .edu-meter{padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--surface);box-shadow:0 16px 40px rgba(15,23,42,.06)}
-  .edu-meter-bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:14px}
-  .edu-meter-bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left center;transform:scaleX(var(--edu-p,0))}
-  .edu-meter-dots{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--faint)}
-  .edu-meter-dots span.lit{color:var(--accent);font-weight:700}
-  .edu-meter-active{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em}
-  .edu-meter-title{display:block;margin-top:6px;font-size:18px;font-weight:800;line-height:1.3;color:var(--ink)}
-  .edu-timeline{position:relative;padding-left:34px;display:grid;gap:18px;perspective:1100px}
-  .edu-rail{position:absolute;left:11px;top:18px;bottom:18px;width:2px;background:var(--line);border-radius:2px}
-  .edu-rail-fill{position:absolute;inset:0;background:var(--accent);border-radius:2px;transform-origin:top center;transform:scaleY(var(--edu-p,0))}
-  .edu-card{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:start;opacity:1;transform:none;transform-origin:top center;transition:opacity .45s var(--ease),transform .6s var(--ease),border-color .35s,box-shadow .35s}
-  .edu-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--gold));transform:scaleY(0);transform-origin:top center;transition:transform .55s var(--ease)}
-  .edu-card.current::before{transform:scaleY(1)}
-  html.js-anim .edu-card:not(.lit){opacity:.55;transform:translateY(14px) rotateX(5deg)}
-  .edu-card.lit{opacity:1;transform:none;border-color:color-mix(in srgb,var(--accent) 42%,var(--line));box-shadow:0 14px 34px rgba(15,23,42,.07)}
-  .edu-card.current{border-color:var(--accent);box-shadow:0 18px 40px color-mix(in srgb,var(--accent) 12%,transparent)}
-  .edu-dot{position:absolute;left:-29px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2.5px solid var(--line-strong);transition:border-color .35s,background .35s,box-shadow .35s,transform .35s var(--ease)}
-  .edu-card.lit .edu-dot{background:var(--accent);border-color:var(--accent)}
-  .edu-card.current .edu-dot{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent);transform:scale(1.18)}
+  /* ---------- 01 education : desktop horizontal pinned timeline + SVG line draw ---------- */
+  .edu-h-wrap{position:relative;margin-top:24px}
+  .edu-h-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;padding:14px 20px;border-radius:16px;border:1px solid var(--line-strong);background:var(--surface)}
+  .edu-h-bar-info{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .edu-h-bar .edu-meter-active{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:.08em}
+  .edu-h-bar .edu-meter-title{margin:0;font-size:16.5px;font-weight:800;color:var(--ink)}
+  .edu-h-bar .edu-meter-dots{display:flex;gap:16px;margin:0;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .edu-h-bar .edu-meter-dots span.lit{color:var(--accent);font-weight:700}
+  .edu-h-viewport{position:relative;overflow:hidden;padding:18px 0 8px}
+  .edu-h-svg{width:100%;height:20px;display:block;margin-bottom:16px;overflow:visible}
+  .edu-h-svg .rail-bg{stroke:var(--line-strong);stroke-width:2}
+  .edu-h-svg .rail-fg{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+  .edu-track{display:flex;gap:24px;will-change:transform;perspective:1100px}
+  .edu-card{position:relative;flex:0 0 min(440px,78vw);overflow:hidden;border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:start;opacity:1;transform:none;transform-origin:center;transition:border-color .35s,box-shadow .35s}
+  .edu-card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transform-origin:left center;transition:transform .5s var(--ease)}
+  .edu-card.current::after,.edu-card.lit::after{transform:scaleX(1)}
+  .edu-card.current{box-shadow:0 20px 44px color-mix(in srgb,var(--accent) 14%,transparent)}
   .edu-card .when{grid-column:1 / -1;font-family:var(--mono);font-size:12.5px;color:var(--faint);letter-spacing:.04em}
   .edu-card h3{margin:0;font-size:21px;font-weight:800;line-height:1.3}
-  .edu-card p{margin:6px 0 0;color:var(--muted);font-size:15.5px;transition:clip-path .7s var(--ease) .08s}
-  html.js-anim .edu-card:not(.lit) p{clip-path:inset(0 100% 0 0)}
-  .edu-card.lit p{clip-path:inset(0 0 0 0)}
+  .edu-card p{margin:6px 0 0;color:var(--muted);font-size:15.5px}
   .edu-card .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;white-space:nowrap;align-self:start}
   .edu-card.lit .tag{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent)}
 
-  /* ---------- 04 projects : non-overlapping 3D elevation card deck ---------- */
-  .proj-deck{position:relative;margin-top:26px;display:grid;gap:18px;perspective:1100px}
-  .proj-card{position:relative;overflow:hidden;border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:56px 1fr auto;gap:12px 26px;align-items:center;box-shadow:0 10px 28px rgba(15,23,42,.06);transition:border-color .25s,box-shadow .3s,transform .3s var(--ease)}
-  .proj-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--mx,-200px) var(--my,-200px),color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%);opacity:0;transition:opacity .25s ease}
+  /* ---------- 04 projects : 3D tilt + glare + velocity skew ---------- */
+  .proj-deck{position:relative;margin-top:26px;display:grid;gap:18px;perspective:1100px;transform:skewY(calc(var(--vel,0)*1deg));transition:transform .12s linear}
+  .proj-card{position:relative;overflow:hidden;border:1px solid var(--line-strong);background:var(--surface);border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:56px 1fr auto;gap:12px 26px;align-items:center;box-shadow:0 10px 28px rgba(15,23,42,.06);transition:box-shadow .3s}
   .proj-card::after{content:"";position:absolute;left:0;right:0;top:0;height:2.5px;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(var(--card-p,1));transform-origin:left center;transition:transform .2s linear}
-  .proj-card:hover::before{opacity:1}
-  .proj-card:hover{border-color:var(--accent);box-shadow:0 18px 42px rgba(15,23,42,.11);transform:translateY(-2px)}
+  .proj-card:hover{box-shadow:0 20px 46px rgba(15,23,42,.13)}
   .proj-card .when{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--accent);opacity:.85}
   .proj-card h3{margin:0;font-size:21px;font-weight:800;line-height:1.35}
   .proj-card p{margin:6px 0 0;color:var(--muted);font-size:15.5px;max-width:46em}
@@ -370,7 +380,7 @@
   @keyframes scan{0%{transform:translateY(-90px)}50%{transform:translateY(90px)}100%{transform:translateY(0)}}
 
   /* ---------- 05 awards & floating certification cards (visible by default if JS fails) ---------- */
-  .hon-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,5vw,64px);margin-top:24px;align-items:start}
+  .hon-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(32px,5vw,64px);margin-top:24px;align-items:start;transform:skewY(calc(var(--vel,0)*0.7deg));transition:transform .12s linear}
   .hon-grid h3{margin:0 0 14px;font-size:19px;font-weight:800}
   .hon-awards ul{list-style:none;margin:0;padding:0}
   .hon-awards li{position:relative;display:flex;justify-content:space-between;gap:18px;padding:15px 0 15px 16px;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--muted)}
@@ -430,9 +440,14 @@
     .facts{grid-template-columns:1fr 1fr}
     .facts div{padding:18px 14px 16px 0}
     .facts div:nth-child(3){border-left:0;padding-left:0}
-    .edu-stage{grid-template-columns:1fr;gap:16px}
-    .edu-pin{position:static}
-    .edu-card{grid-template-columns:1fr;padding:20px 20px}
+    .edu-h-bar{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 16px}
+    .edu-h-viewport{overflow:visible;padding:0}
+    .edu-h-svg{display:none}
+    .edu-track{display:grid;gap:14px;transform:none!important}
+    .edu-card{flex:none;grid-template-columns:1fr;padding:20px 20px}
+    .proj-deck,.hon-grid{transform:none!important}
+    .tilt-card:hover{animation:none!important;background-image:none!important;border-color:var(--accent)!important}
+    .hero-canvas{opacity:.42}
     .lang-grid{grid-template-columns:1fr}
     .exp-grid{grid-template-columns:1fr;gap:0}
     .stage-wrap{position:static;margin:0 0 20px;padding:0;background:none}
@@ -453,7 +468,9 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal,.hon-awards li,.cert-card,.chips span,.edu-card,.lang-tests,.contact-card,.split-wipe{opacity:1!important;transform:none!important;clip-path:none!important}
-    .glass-sweep,.hero-bg-word,.portal-shell,.page-vignette,.intro-curtain,.geo-divider{display:none!important}
+    .glass-sweep,.hero-bg-word,.portal-shell,.page-vignette,.intro-curtain,.geo-divider,.grain-overlay,.hero-canvas,.marquee-strip{display:none!important}
+    .edu-track,.proj-deck,.hon-grid{transform:none!important}
+    .edu-track{display:grid!important;gap:14px!important}
     .hero h1 .hero-name-mask{background:none;color:var(--ink)}
     .edu-card p{clip-path:none!important}
     .edu-rail-fill,.sec-head::after,.edu-meter-bar i,.job::after{transform:scale(1)!important}
@@ -466,12 +483,17 @@
   @media print{
     :root,:root[data-theme="dark"]{--bg:#ffffff;--surface:#ffffff;--ink:#0f172a;--muted:#334155;--faint:#475569;--line:#cbd5e1;--line-strong:#94a3b8;--accent:#0f172a}
     body{background:#fff!important;color:#0f172a!important;font-size:12px;line-height:1.5}
-    .topbar,.stage-wrap,.hero-actions,.skip-link,.toast,.copy-mail-dark,.hero-grid-bg,.hero-orb,.scroll-dial,.edu-pin,.edu-rail,.edu-svg-rail,.edu-dot,.lang-ring,.glass-sweep,.hero-bg-word,.portal-shell,.page-vignette,.intro-curtain,.geo-divider{display:none!important}
+    .topbar,.stage-wrap,.hero-actions,.skip-link,.toast,.copy-mail-dark,.hero-grid-bg,.hero-orb,.scroll-dial,.edu-h-bar,.edu-h-svg,.lang-ring,.glass-sweep,.hero-bg-word,.portal-shell,.page-vignette,.intro-curtain,.geo-divider,.grain-overlay,.hero-canvas,.marquee-strip{display:none!important}
+    .edu-h-viewport{overflow:visible!important;padding:0!important}
+    .edu-track{display:grid!important;gap:10px!important;transform:none!important}
+    .proj-deck,.hon-grid{transform:none!important}
     .hero h1 .hero-name-mask{background:none!important;color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}
     .split-wipe{clip-path:none!important}
     .print-contact{display:block;margin:10px 0 0;font-family:var(--mono);font-size:12px;color:#334155}
     .reveal,.hon-awards li,.cert-card,.chips span,.edu-card,.lang-tests,.contact-card,.split-wipe{opacity:1!important;transform:none!important;clip-path:none!important}
-    .glass-sweep,.hero-bg-word,.portal-shell,.page-vignette,.intro-curtain,.geo-divider{display:none!important}
+    .glass-sweep,.hero-bg-word,.portal-shell,.page-vignette,.intro-curtain,.geo-divider,.grain-overlay,.hero-canvas,.marquee-strip{display:none!important}
+    .edu-track,.proj-deck,.hon-grid{transform:none!important}
+    .edu-track{display:grid!important;gap:14px!important}
     .hero h1 .hero-name-mask{background:none;color:var(--ink)}
     .edu-card p{clip-path:none!important}
     .sec-head::after,.job::before,.job::after{display:none!important}
@@ -534,6 +556,7 @@
     <span class="intro-pct" id="introPct">00</span>
   </div>
 </div>
+<div class="grain-overlay" aria-hidden="true"></div>
 <div class="page-vignette" aria-hidden="true"></div>
 <div class="glass-sweep" id="glassSweep" aria-hidden="true"></div>
 <a class="skip-link" href="#top" data-zh="跳至主要內容" data-en="Skip to content">跳至主要內容</a>
@@ -583,18 +606,19 @@
 <main id="top">
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="heroSec">
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="hero-orb" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <span class="hero-status"><i></i><span data-zh="工商管理碩士（MBA）&amp; 天然藥物碩士在學中 · 2027 春季順天堂大學交流" data-en="M.B.A. &amp; Master of Natural Products Student · Spring 2027 Exchange at Juntendo University">工商管理碩士（MBA）&amp; 天然藥物碩士在學中 · 2027 春季順天堂大學交流</span></span>
-    <h1><span data-zh="劉於廷" data-en="Yuting Liu">劉於廷</span><span class="alt" data-zh="YUTING LIU · TAIPEI, TAIWAN" data-en="TAIPEI, TAIWAN">YUTING LIU · TAIPEI, TAIWAN</span></h1>
+    <h1><span id="heroNameText" data-zh="劉於廷" data-en="Yuting Liu">劉於廷</span><span class="alt" data-zh="YUTING LIU · TAIPEI, TAIWAN" data-en="TAIPEI, TAIWAN">YUTING LIU · TAIPEI, TAIWAN</span></h1>
     <p class="print-contact" data-zh="台灣台北 · timxintin@gmail.com" data-en="Taipei, Taiwan · timxintin@gmail.com">台灣台北 · timxintin@gmail.com</p>
     <p class="hero-summary" data-zh="身為工商管理（MBA）與天然藥物雙碩士研究生，我具備將生醫科學專業與商業策略完美結合的能力。憑藉即將前往順天堂大學進行的國際商業交流，我擁有強烈的多元文化意識與卓越的溝通技巧。我充滿積極性與服務熱忱，深信自己能在高壓且重視團隊合作的環境中脫穎而出。" data-en="As a dual-degree graduate student in Business Administration (MBA) and Natural Medicine, I offer a unique blend of scientific expertise and commercial strategy. Complemented by an upcoming international business exchange at Juntendo University, I possess strong multicultural awareness and exceptional communication skills. Highly motivated and service-oriented, I am confident in my ability to thrive in high-pressure, team-driven environments.">身為工商管理（MBA）與天然藥物雙碩士研究生，我具備將生醫科學專業與商業策略完美結合的能力。憑藉即將前往順天堂大學進行的國際商業交流，我擁有強烈的多元文化意識與卓越的溝通技巧。我充滿積極性與服務熱忱，深信自己能在高壓且重視團隊合作的環境中脫穎而出。</p>
     <div class="hero-actions">
-      <a class="btn btn-solid" href="mailto:timxintin@gmail.com"><span data-zh="寫信給我" data-en="Email me">寫信給我</span><span aria-hidden="true">↗</span></a>
-      <button type="button" class="btn btn-subtle js-copy-email" data-zh="複製信箱" data-en="Copy email">複製信箱</button>
-      <button type="button" class="btn btn-subtle" id="btn-print" data-zh="列印 / PDF" data-en="Print / PDF">列印 / PDF</button>
+      <a class="btn btn-solid mag-btn" href="mailto:timxintin@gmail.com"><span data-zh="寫信給我" data-en="Email me">寫信給我</span><span aria-hidden="true">↗</span></a>
+      <button type="button" class="btn btn-subtle mag-btn js-copy-email" data-zh="複製信箱" data-en="Copy email">複製信箱</button>
+      <button type="button" class="btn btn-subtle mag-btn" id="btn-print" data-zh="列印 / PDF" data-en="Print / PDF">列印 / PDF</button>
       <span class="hero-meta" data-zh="台灣台北 · timxintin@gmail.com" data-en="Taipei, Taiwan · timxintin@gmail.com">台灣台北 · timxintin@gmail.com</span>
     </div>
     <div class="facts">
@@ -606,6 +630,19 @@
   </div>
 </section>
 
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span data-zh="01 學歷" data-en="01 Education">01 學歷</span><b>✦</b>
+    <span data-zh="02 語言能力" data-en="02 Languages">02 語言能力</span><b>✦</b>
+    <span data-zh="03 工作與領導經歷" data-en="03 Experience &amp; Leadership">03 工作與領導經歷</span><b>✦</b>
+    <span data-zh="04 程式、網站與 AI 專案" data-en="04 Technical &amp; AI Development Projects">04 程式、網站與 AI 專案</span><b>✦</b>
+    <span data-zh="05 獎項、證照與技術能力" data-en="05 Awards, Certifications &amp; Skills">05 獎項、證照與技術能力</span><b>✦</b>
+    <span data-zh="01 學歷" data-en="01 Education">01 學歷</span><b>✦</b>
+    <span data-zh="02 語言能力" data-en="02 Languages">02 語言能力</span><b>✦</b>
+    <span data-zh="03 工作與領導經歷" data-en="03 Experience &amp; Leadership">03 工作與領導經歷</span>
+  </div>
+</div>
+
 <div class="portal-shell" aria-hidden="true">
   <div class="portal-frame" id="portalFrame">
     <div class="portal-doors"><i id="portalDoorL"></i><i id="portalDoorR"></i></div>
@@ -613,63 +650,60 @@
 </div>
 
 <!-- 01 EDUCATION -->
-<section class="block" id="education">
+<section class="block split-wipe" data-wipe="diag" id="education">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2><span class="no">01</span><span data-zh="學歷" data-en="Education">學歷</span></h2>
     </div>
-    <div class="edu-stage" id="eduStage">
-      <div class="edu-pin" aria-hidden="true">
-        <div class="edu-meter">
+    <div class="edu-h-wrap" id="eduStage">
+      <div class="edu-h-bar" aria-hidden="true">
+        <div class="edu-h-bar-info">
           <span class="edu-meter-active" id="eduActiveWhen">2027.03 – 2027.08</span>
           <strong class="edu-meter-title" id="eduActiveTitle">順天堂大學（日本）</strong>
-          <div class="edu-meter-bar"><i></i></div>
-          <div class="edu-meter-dots" id="eduDots">
-            <span class="lit">2027</span><span>2024</span><span>2023</span><span>2019</span>
-          </div>
+        </div>
+        <div class="edu-meter-dots" id="eduDots">
+          <span class="lit">2027</span><span>2024</span><span>2023</span><span>2019</span>
         </div>
       </div>
-      <div class="edu-timeline" id="eduTimeline">
-        <svg class="edu-svg-rail" viewBox="0 0 20 1000" preserveAspectRatio="none" aria-hidden="true">
-          <line class="rail-bg" x1="10" y1="0" x2="10" y2="1000"/>
-          <line class="rail-fg" id="eduSvgPath" x1="10" y1="0" x2="10" y2="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+      <div class="edu-h-viewport" id="eduViewport">
+        <svg class="edu-h-svg" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true">
+          <line class="rail-bg" x1="0" y1="10" x2="1200" y2="10"/>
+          <line class="rail-fg" id="eduSvgPath" x1="0" y1="10" x2="1200" y2="10" stroke-dasharray="1200" stroke-dashoffset="1200"/>
         </svg>
-        <article class="edu-card lit" data-when="2027.03 – 2027.08" data-title-zh="順天堂大學（日本）" data-title-en="Juntendo University">
-          <i class="edu-dot" aria-hidden="true"></i>
-          <span class="when">2027.03 – 2027.08</span>
-          <div>
-            <h3 data-zh="順天堂大學（日本）" data-en="Juntendo University">順天堂大學（日本）</h3>
-            <p data-zh="國際教養學部（FILA）2027 Spring JSP · 2027 年 3 月 29 日 – 2027 年 8 月 13 日" data-en="Faculty of International Liberal Arts (FILA) — 2027 Spring JSP · Mar 29, 2027 – Aug 13, 2027">國際教養學部（FILA）2027 Spring JSP · 2027 年 3 月 29 日 – 2027 年 8 月 13 日</p>
-          </div>
-          <span class="tag" data-zh="國際交流" data-en="EXCHANGE">國際交流</span>
-        </article>
-        <article class="edu-card" data-when="2024 – 2027.08" data-title-zh="長庚大學 · MBA" data-title-en="Chang Gung University · MBA">
-          <i class="edu-dot" aria-hidden="true"></i>
-          <span class="when">2024 – 2027.08</span>
-          <div>
-            <h3 data-zh="長庚大學" data-en="Chang Gung University">長庚大學</h3>
-            <p data-zh="工商管理碩士（MBA）· 預計畢業" data-en="M.B.A. in Business Administration · Expected">工商管理碩士（MBA）· 預計畢業</p>
-          </div>
-          <span class="tag">MBA</span>
-        </article>
-        <article class="edu-card" data-when="2023 – 2027.08" data-title-zh="長庚大學 · 天然藥物碩士" data-title-en="Chang Gung University · Natural Products">
-          <i class="edu-dot" aria-hidden="true"></i>
-          <span class="when">2023 – 2027.08</span>
-          <div>
-            <h3 data-zh="長庚大學" data-en="Chang Gung University">長庚大學</h3>
-            <p data-zh="天然藥物碩士（中醫學系）· 預計畢業" data-en="Master of Natural Products · Expected">天然藥物碩士（中醫學系）· 預計畢業</p>
-          </div>
-          <span class="tag" data-zh="天然藥物" data-en="NATURAL PRODUCTS">天然藥物</span>
-        </article>
-        <article class="edu-card" data-when="2019 – 2023" data-title-zh="長庚科技大學" data-title-en="Chang Gung University of Science and Technology">
-          <i class="edu-dot" aria-hidden="true"></i>
-          <span class="when">2019 – 2023</span>
-          <div>
-            <h3 data-zh="長庚科技大學" data-en="Chang Gung University of Science and Technology">長庚科技大學</h3>
-            <p data-zh="營養學學士" data-en="Bachelor of Science in Nutrition">營養學學士</p>
-          </div>
-          <span class="tag">B.S.</span>
-        </article>
+        <div class="edu-track" id="eduTrack">
+          <article class="edu-card tilt-card lit current" data-when="2027.03 – 2027.08" data-title-zh="順天堂大學（日本）" data-title-en="Juntendo University">
+            <span class="when">2027.03 – 2027.08</span>
+            <div>
+              <h3 data-zh="順天堂大學（日本）" data-en="Juntendo University">順天堂大學（日本）</h3>
+              <p data-zh="國際教養學部（FILA）2027 Spring JSP · 2027 年 3 月 29 日 – 2027 年 8 月 13 日" data-en="Faculty of International Liberal Arts (FILA) — 2027 Spring JSP · Mar 29, 2027 – Aug 13, 2027">國際教養學部（FILA）2027 Spring JSP · 2027 年 3 月 29 日 – 2027 年 8 月 13 日</p>
+            </div>
+            <span class="tag" data-zh="國際交流" data-en="EXCHANGE">國際交流</span>
+          </article>
+          <article class="edu-card tilt-card" data-when="2024 – 2027.08" data-title-zh="長庚大學 · MBA" data-title-en="Chang Gung University · MBA">
+            <span class="when">2024 – 2027.08</span>
+            <div>
+              <h3 data-zh="長庚大學" data-en="Chang Gung University">長庚大學</h3>
+              <p data-zh="工商管理碩士（MBA）· 預計畢業" data-en="M.B.A. in Business Administration · Expected">工商管理碩士（MBA）· 預計畢業</p>
+            </div>
+            <span class="tag">MBA</span>
+          </article>
+          <article class="edu-card tilt-card" data-when="2023 – 2027.08" data-title-zh="長庚大學 · 天然藥物碩士" data-title-en="Chang Gung University · Natural Products">
+            <span class="when">2023 – 2027.08</span>
+            <div>
+              <h3 data-zh="長庚大學" data-en="Chang Gung University">長庚大學</h3>
+              <p data-zh="天然藥物碩士（中醫學系）· 預計畢業" data-en="Master of Natural Products · Expected">天然藥物碩士（中醫學系）· 預計畢業</p>
+            </div>
+            <span class="tag" data-zh="天然藥物" data-en="NATURAL PRODUCTS">天然藥物</span>
+          </article>
+          <article class="edu-card tilt-card" data-when="2019 – 2023" data-title-zh="長庚科技大學" data-title-en="Chang Gung University of Science and Technology">
+            <span class="when">2019 – 2023</span>
+            <div>
+              <h3 data-zh="長庚科技大學" data-en="Chang Gung University of Science and Technology">長庚科技大學</h3>
+              <p data-zh="營養學學士" data-en="Bachelor of Science in Nutrition">營養學學士</p>
+            </div>
+            <span class="tag">B.S.</span>
+          </article>
+        </div>
       </div>
     </div>
   </div>
@@ -684,14 +718,14 @@
     <polygon class="geo-diamond" points="600,4 608,12 600,20 592,12"/>
   </svg>
 </div>
-<section class="block split-wipe" id="languages">
+<section class="block split-wipe" data-wipe="circle" id="languages">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2><span class="no">02</span><span data-zh="語言能力" data-en="Languages">語言能力</span></h2>
     </div>
     <div class="lang-grid reveal" id="langGrid">
       <div class="lang-cards">
-        <div class="lang-card">
+        <div class="lang-card tilt-card">
           <svg class="lang-ring" viewBox="0 0 56 56" aria-hidden="true">
             <circle class="ring-bg" cx="28" cy="28" r="22"/>
             <circle class="ring-fg" cx="28" cy="28" r="22" style="--ratio:1"/>
@@ -705,7 +739,7 @@
             <div class="lang-bar"><i style="--w:100%"></i></div>
           </div>
         </div>
-        <div class="lang-card">
+        <div class="lang-card tilt-card">
           <svg class="lang-ring" viewBox="0 0 56 56" aria-hidden="true">
             <circle class="ring-bg" cx="28" cy="28" r="22"/>
             <circle class="ring-fg" cx="28" cy="28" r="22" style="--ratio:0.9"/>
@@ -719,7 +753,7 @@
             <div class="lang-bar"><i style="--w:90%"></i></div>
           </div>
         </div>
-        <div class="lang-card">
+        <div class="lang-card tilt-card">
           <svg class="lang-ring" viewBox="0 0 56 56" aria-hidden="true">
             <circle class="ring-bg" cx="28" cy="28" r="22"/>
             <circle class="ring-fg" cx="28" cy="28" r="22" style="--ratio:0.35"/>
@@ -1084,33 +1118,33 @@
     <polygon class="geo-diamond" points="600,4 608,12 600,20 592,12"/>
   </svg>
 </div>
-<section class="block split-wipe" id="projects">
+<section class="block split-wipe" data-wipe="diag" id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2><span class="no">04</span><span data-zh="程式、網站與 AI 專案" data-en="Technical &amp; AI Development Projects">程式、網站與 AI 專案</span></h2>
     </div>
     <div class="proj-deck" id="projDeck">
-      <article class="proj-card" style="--i:0"><span class="when">01</span>
+      <article class="proj-card tilt-card" style="--i:0"><span class="when">01</span>
         <div><h3 data-zh="服務業品牌預約官網建置與技術 SEO" data-en="Service Brand Booking Websites &amp; Technical SEO">服務業品牌預約官網建置與技術 SEO</h3>
         <p data-zh="獨立建置與維運預約官網，實作 sitemap、JSON-LD 結構化資料與 Open Graph 等技術 SEO 優化。" data-en="Independently built and maintained booking websites, implementing technical SEO such as sitemap, JSON-LD structured data, and Open Graph.">獨立建置與維運預約官網，實作 sitemap、JSON-LD 結構化資料與 Open Graph 等技術 SEO 優化。</p></div>
         <span class="stack">SEO · JSON-LD · OG</span></article>
-      <article class="proj-card" style="--i:1"><span class="when">02</span>
+      <article class="proj-card tilt-card" style="--i:1"><span class="when">02</span>
         <div><h3 data-zh="LINE AI 智慧客服與自動化派單機器人" data-en="LINE AI Customer Service &amp; Dispatch Bots">LINE AI 智慧客服與自動化派單機器人</h3>
         <p data-zh="以 Python、FastAPI 與 Gemini 打造自動客服應答與派單流程機器人。" data-en="Built automated customer-service response and dispatch workflow bots with Python, FastAPI, and Gemini.">以 Python、FastAPI 與 Gemini 打造自動客服應答與派單流程機器人。</p></div>
         <span class="stack">PYTHON · FASTAPI · GEMINI</span></article>
-      <article class="proj-card" style="--i:2"><span class="when">03</span>
+      <article class="proj-card tilt-card" style="--i:2"><span class="when">03</span>
         <div><h3 data-zh="雲端即時排班系統" data-en="Cloud Real-Time Scheduling System">雲端即時排班系統</h3>
         <p data-zh="以 FastAPI、Render 與 Upstash Redis 建置線上排班與營運管理系統。" data-en="Built an online staff scheduling and operations management system with FastAPI, Render, and Upstash Redis.">以 FastAPI、Render 與 Upstash Redis 建置線上排班與營運管理系統。</p></div>
         <span class="stack">FASTAPI · RENDER · REDIS</span></article>
-      <article class="proj-card" style="--i:3"><span class="when">04</span>
+      <article class="proj-card tilt-card" style="--i:3"><span class="when">04</span>
         <div><h3 data-zh="即時線上點餐系統" data-en="Real-Time Online Ordering System">即時線上點餐系統</h3>
         <p data-zh="以 Cloudflare Pages 與 Supabase Realtime 實作即時訂單同步點餐系統。" data-en="Implemented an ordering system with real-time order synchronization using Cloudflare Pages and Supabase Realtime.">以 Cloudflare Pages 與 Supabase Realtime 實作即時訂單同步點餐系統。</p></div>
         <span class="stack">CLOUDFLARE · SUPABASE</span></article>
-      <article class="proj-card" style="--i:4"><span class="when">05</span>
+      <article class="proj-card tilt-card" style="--i:4"><span class="when">05</span>
         <div><h3 data-zh="企業形象官網建置" data-en="Corporate Brand Website">企業形象官網建置</h3>
         <p data-zh="建置響應式企業形象網站並部署於 Cloudflare Pages。" data-en="Built a responsive corporate brand website and deployed it on Cloudflare Pages.">建置響應式企業形象網站並部署於 Cloudflare Pages。</p></div>
         <span class="stack">HTML/CSS/JS · CLOUDFLARE</span></article>
-      <article class="proj-card" style="--i:5"><span class="when">06</span>
+      <article class="proj-card tilt-card" style="--i:5"><span class="when">06</span>
         <div><h3 data-zh="社群對話回覆輔助 Chrome 擴充功能" data-en="Social Chat Reply Assistant Chrome Extension">社群對話回覆輔助 Chrome 擴充功能</h3>
         <p data-zh="以 TypeScript 與 Manifest V3 獨立開發瀏覽器擴充功能。" data-en="Independently developed a browser extension with TypeScript and Manifest V3.">以 TypeScript 與 Manifest V3 獨立開發瀏覽器擴充功能。</p></div>
         <span class="stack">TYPESCRIPT · MV3</span></article>
@@ -1127,7 +1161,7 @@
     <polygon class="geo-diamond" points="600,4 608,12 600,20 592,12"/>
   </svg>
 </div>
-<section class="block split-wipe" id="awards">
+<section class="block split-wipe" data-wipe="circle" id="awards">
   <div class="wrap">
     <div class="sec-head reveal">
       <h2><span class="no">05</span><span data-zh="獎項、證照與技術能力" data-en="Awards, Certifications &amp; Skills">獎項、證照與技術能力</span></h2>
@@ -1146,12 +1180,12 @@
       <div>
         <h3 data-zh="專業證照" data-en="Certifications">專業證照</h3>
         <div class="cert-deck">
-          <div class="cert-card"><span data-zh="多益 TOEIC" data-en="TOEIC">多益 TOEIC</span><b>755 · 2025.08</b></div>
-          <div class="cert-card"><span>Duolingo English Test</span><b>130 · CEFR C1 · 2026.03</b></div>
-          <div class="cert-card"><span data-zh="CPR 證照（台灣教育推廣協會）" data-en="CPR Certification (Taiwan Education Promotion Association)">CPR 證照（台灣教育推廣協會）</span><b>✓</b></div>
-          <div class="cert-card"><span data-zh="保健食品初級工程師證照" data-en="Health Supplement Engineer Certification">保健食品初級工程師證照</span><b>✓</b></div>
-          <div class="cert-card"><span data-zh="商業英檢證照（2 張）" data-en="Business English Certificates (×2)">商業英檢證照（2 張）</span><b>✓</b></div>
-          <div class="cert-card"><span data-zh="飲料調製證照" data-en="Beverage Preparation Certificate">飲料調製證照</span><b>✓</b></div>
+          <div class="cert-card tilt-card"><span data-zh="多益 TOEIC" data-en="TOEIC">多益 TOEIC</span><b>755 · 2025.08</b></div>
+          <div class="cert-card tilt-card"><span>Duolingo English Test</span><b>130 · CEFR C1 · 2026.03</b></div>
+          <div class="cert-card tilt-card"><span data-zh="CPR 證照（台灣教育推廣協會）" data-en="CPR Certification (Taiwan Education Promotion Association)">CPR 證照（台灣教育推廣協會）</span><b>✓</b></div>
+          <div class="cert-card tilt-card"><span data-zh="保健食品初級工程師證照" data-en="Health Supplement Engineer Certification">保健食品初級工程師證照</span><b>✓</b></div>
+          <div class="cert-card tilt-card"><span data-zh="商業英檢證照（2 張）" data-en="Business English Certificates (×2)">商業英檢證照（2 張）</span><b>✓</b></div>
+          <div class="cert-card tilt-card"><span data-zh="飲料調製證照" data-en="Beverage Preparation Certificate">飲料調製證照</span><b>✓</b></div>
         </div>
       </div>
     </div>
@@ -1180,7 +1214,7 @@
       <p data-zh="我充滿積極性與服務熱忱，深信自己能在高壓且重視團隊合作的環境中脫穎而出。" data-en="Highly motivated and service-oriented, I am confident in my ability to thrive in high-pressure, team-driven environments.">我充滿積極性與服務熱忱，深信自己能在高壓且重視團隊合作的環境中脫穎而出。</p>
       <div class="mail-row">
         <a class="mail" href="mailto:timxintin@gmail.com">timxintin@gmail.com</a>
-        <button type="button" class="copy-mail-dark js-copy-email" data-zh="複製信箱" data-en="Copy email">複製信箱</button>
+        <button type="button" class="copy-mail-dark mag-btn js-copy-email" data-zh="複製信箱" data-en="Copy email">複製信箱</button>
       </div>
     </div>
     <footer>
@@ -1392,8 +1426,9 @@
     });
   }
 
-  /* deterministic scroll-state + per-section scrub + dial (zero idle CPU) */
+  /* deterministic scroll-state + per-section scrub + velocity skew + dial (zero idle CPU) */
   var sp = 0, spTarget = 0, hp = 0, scrollP = 0;
+  var lastScrollY = window.scrollY || 0, vel = 0, velTarget = 0;
   var rafId = null;
 
   function resolveActiveState(){
@@ -1448,13 +1483,13 @@
       h.style.setProperty("--sec-p", p.toFixed(3));
     });
 
-    /* 01 Education timeline SVG stroke & reading-line card sync */
-    if (eduStage && eduCards.length){
+    /* 01 Education reading-line sync (mobile vertical; desktop handled by pinned horizontal ScrollTrigger) */
+    if (eduStage && eduCards.length && (mobileMQ.matches || typeof window.ScrollTrigger === "undefined")){
       var er = eduStage.getBoundingClientRect();
       var focusEduY = vh * 0.42;
       var ep = clamp01((focusEduY - er.top) / Math.max(1, er.height - 80));
       doc.style.setProperty("--edu-p", ep.toFixed(3));
-      if (eduSvgPath) eduSvgPath.style.strokeDashoffset = (1000 * (1 - ep)).toFixed(1);
+      if (eduSvgPath) eduSvgPath.style.strokeDashoffset = (1200 * (1 - ep)).toFixed(1);
       var bestEdu = 0, bestEduDist = Infinity;
       eduCards.forEach(function(c, i){
         var cr = c.getBoundingClientRect();
@@ -1516,6 +1551,9 @@
     if (scrollDial) scrollDial.classList.toggle("show", y > 180);
     hp = Math.min(1, Math.max(0, y / (vh * 0.9)));
     doc.style.setProperty("--hp", hp.toFixed(3));
+    var dy = y - lastScrollY;
+    lastScrollY = y;
+    velTarget = mobileMQ.matches ? 0 : Math.max(-1.1, Math.min(1.1, dy * 0.032));
     resolveActiveState();
     scrubSections();
     var job = jobs[activeIdx];
@@ -1528,14 +1566,19 @@
 
   function step(){
     sp += (spTarget - sp) * 0.14;
+    vel += (velTarget - vel) * 0.18;
+    velTarget *= 0.76;
     stage.style.setProperty("--sp", sp.toFixed(4));
     stage.style.setProperty("--sp-abs", Math.abs(sp).toFixed(4));
-    if (Math.abs(spTarget - sp) > 0.0008){
+    document.documentElement.style.setProperty("--vel", vel.toFixed(3));
+    if (Math.abs(spTarget - sp) > 0.0008 || Math.abs(vel) > 0.012){
       rafId = requestAnimationFrame(step);
     } else {
       sp = spTarget;
+      vel = 0;
       stage.style.setProperty("--sp", sp.toFixed(4));
       stage.style.setProperty("--sp-abs", Math.abs(sp).toFixed(4));
+      document.documentElement.style.setProperty("--vel", "0");
       rafId = null;
     }
   }
@@ -1560,7 +1603,7 @@
     });
   }
 
-  /* 3D pointer tilt on stage + subtle spotlight on rows & contact card */
+  /* 3D pointer tilt + dynamic glare + magnetic buttons (desktop fine pointer only) */
   if (!reduced && window.matchMedia("(pointer: fine)").matches){
     stage.addEventListener("pointermove", function(e){
       var r = stage.getBoundingClientRect();
@@ -1575,13 +1618,37 @@
       stage.style.setProperty("--tilt-x", "0deg");
       stage.style.setProperty("--tilt-y", "0deg");
     });
-    document.querySelectorAll(".proj-card, .contact-card").forEach(function(el){
-      el.addEventListener("pointermove", function(e){
-        var r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
-        el.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+    document.querySelectorAll(".tilt-card").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        var rx = ((0.5 - y / r.height) * 6).toFixed(2);
+        var ry = ((x / r.width - 0.5) * 7).toFixed(2);
+        card.style.setProperty("--gx", x.toFixed(1) + "px");
+        card.style.setProperty("--gy", y.toFixed(1) + "px");
+        card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-2px)";
+      });
+      card.addEventListener("pointerleave", function(){
+        card.style.transform = "";
       });
     });
+    document.querySelectorAll(".mag-btn").forEach(function(btn){
+      btn.addEventListener("pointermove", function(e){
+        var r = btn.getBoundingClientRect();
+        var dx = ((e.clientX - (r.left + r.width / 2)) * 0.22).toFixed(1);
+        var dy = ((e.clientY - (r.top + r.height / 2)) * 0.28).toFixed(1);
+        btn.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
+      });
+      btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+    });
+    var contactCardEl = document.querySelector(".contact-card");
+    if (contactCardEl){
+      contactCardEl.addEventListener("pointermove", function(e){
+        var r = contactCardEl.getBoundingClientRect();
+        contactCardEl.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+        contactCardEl.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+      });
+    }
   }
 
   /* animated counter roll-up for numeric hero facts */
@@ -1759,8 +1826,29 @@
     var ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
 
-    /* 0. Full-screen Intro Reveal Curtain -> Hero line-by-line stagger */
+    /* 0. Full-screen Intro Reveal Curtain -> Hero line-by-line stagger + scramble decode */
     var heroItems = ".hero-status, .hero h1, .hero-summary, .hero-actions, .facts > div";
+    function scrambleHeroName(){
+      var el = document.getElementById("heroNameText");
+      if (!el || reduced) return;
+      var target = el.getAttribute("data-" + lang) || el.textContent;
+      var chars = lang === "zh" ? "劉於廷學歷商管藥研臺北" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      var frame = 0, totalFrames = 20;
+      function next(){
+        frame++;
+        var revealCount = Math.floor((frame / totalFrames) * target.length);
+        var out = "";
+        for (var i = 0; i < target.length; i++){
+          if (i < revealCount || target[i] === " ") out += target[i];
+          else out += chars[Math.floor(Math.random() * chars.length)];
+        }
+        el.textContent = out;
+        if (frame < totalFrames) requestAnimationFrame(next);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(next);
+    }
+
     if (!introFinished && introCurtain){
       var pctEl = document.getElementById("introPct");
       var counter = { val: 0 };
@@ -1778,17 +1866,90 @@
         .to("#introSeam", { opacity: 0, duration: 0.2 }, 1.15)
         .to("#introLeafL", { xPercent: -102, duration: 0.68, ease: "power4.inOut" }, 1.18)
         .to("#introLeafR", { xPercent: 102, duration: 0.68, ease: "power4.inOut" }, 1.18)
+        .call(scrambleHeroName, null, 1.50)
         .fromTo(heroItems,
           { y: 18, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.62, stagger: 0.065, ease: "power3.out", clearProps: "transform" },
           1.45
         );
     } else {
+      scrambleHeroName();
       gsap.fromTo(heroItems,
         { y: 14, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power3.out", clearProps: "transform" }
       );
     }
+
+    /* 0b. Hero Interactive WebGL Metallic Flow Shader (auto-pauses when scrolled out of Hero!) */
+    (function initHeroWebGL(){
+      var canvas = document.getElementById("heroCanvas");
+      var heroSec = document.getElementById("heroSec");
+      if (!canvas || !heroSec) return;
+      var gl = canvas.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" });
+      if (!gl) return;
+      var vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+      var fs = "precision mediump float;uniform vec2 r,m;uniform float t,dk;" +
+        "void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(uv-.5)*vec2(r.x/r.y,1.);" +
+        "vec2 mp=(m-.5)*vec2(r.x/r.y,1.);float d=length(p-mp);" +
+        "float w=sin(p.x*3.4+t*.65+sin(p.y*2.6-t*.45))*cos(p.y*3.1-t*.55+cos(p.x*2.2+t*.35));" +
+        "w+=0.45*sin(d*9.0-t*2.4)*exp(-d*2.4);" +
+        "float band=smoothstep(-0.35,0.85,w);" +
+        "vec3 c1=mix(vec3(0.95,0.97,1.0),vec3(0.05,0.08,0.14),dk);" +
+        "vec3 c2=mix(vec3(0.76,0.84,0.96),vec3(0.12,0.28,0.56),dk);" +
+        "vec3 c3=mix(vec3(0.84,0.77,0.62),vec3(0.58,0.47,0.28),dk);" +
+        "vec3 col=mix(c1,c2,band*.55);col=mix(col,c3,smoothstep(0.55,0.98,w)*.32);" +
+        "float a=mix(0.45,0.62,dk)*smoothstep(1.2,0.15,length(p));" +
+        "gl_FragColor=vec4(col,a);}";
+      function sh(type, src){ var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+      var prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, "p");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var uR = gl.getUniformLocation(prog, "r"), uM = gl.getUniformLocation(prog, "m");
+      var uT = gl.getUniformLocation(prog, "t"), uD = gl.getUniformLocation(prog, "dk");
+      var mx = 0.65, my = 0.45, tx = 0.65, ty = 0.45, heroVisible = true, glRaf = null, tStart = performance.now();
+      function resizeGL(){
+        var dpr = Math.min(window.devicePixelRatio || 1, mobileMQ.matches ? 1 : 1.25);
+        canvas.width = Math.max(1, Math.floor(heroSec.clientWidth * dpr));
+        canvas.height = Math.max(1, Math.floor(heroSec.clientHeight * dpr));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      resizeGL();
+      window.addEventListener("resize", resizeGL, { passive: true });
+      heroSec.addEventListener("pointermove", function(e){
+        var rect = heroSec.getBoundingClientRect();
+        tx = (e.clientX - rect.left) / Math.max(1, rect.width);
+        ty = 1 - (e.clientY - rect.top) / Math.max(1, rect.height);
+      }, { passive: true });
+      function draw(now){
+        if (!heroVisible || document.hidden){ glRaf = null; return; }
+        mx += (tx - mx) * 0.08; my += (ty - my) * 0.08;
+        gl.uniform2f(uR, canvas.width, canvas.height);
+        gl.uniform2f(uM, mx, my);
+        gl.uniform1f(uT, (now - tStart) * 0.001);
+        gl.uniform1f(uD, isDarkNow() ? 1.0 : 0.0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        glRaf = requestAnimationFrame(draw);
+      }
+      if ("IntersectionObserver" in window){
+        var heroIO = new IntersectionObserver(function(entries){
+          heroVisible = entries[0].isIntersecting;
+          if (heroVisible && !glRaf && !document.hidden) glRaf = requestAnimationFrame(draw);
+        }, { threshold: 0.02 });
+        heroIO.observe(heroSec);
+      }
+      document.addEventListener("visibilitychange", function(){
+        if (!document.hidden && heroVisible && !glRaf) glRaf = requestAnimationFrame(draw);
+      });
+      glRaf = requestAnimationFrame(draw);
+    })();
 
     /* 1. Demand-driven Lenis (ZERO idle CPU: stops RAF completely when velocity settles) */
     var lenis = null;
@@ -1883,20 +2044,57 @@
       }
     });
 
-    /* 5. Center-split clip-path wipe transitions on major sections */
+    /* 4c. Desktop Horizontal Pinned Education Timeline + SVG stroke draw + 3D card focus */
+    var eduTrack = document.getElementById("eduTrack");
+    var eduViewport = document.getElementById("eduViewport");
+    if (!mobileMQ.matches && eduTrack && eduViewport && eduCards.length){
+      var getShift = function(){ return Math.max(0, eduTrack.scrollWidth - eduViewport.clientWidth); };
+      gsap.to(eduTrack, {
+        x: function(){ return -getShift(); },
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#education",
+          start: "top 68px",
+          end: function(){ return "+=" + Math.max(480, getShift() * 1.15); },
+          pin: true,
+          scrub: 0.65,
+          invalidateOnRefresh: true,
+          onUpdate: function(self){
+            var p = self.progress;
+            if (eduSvgPath) eduSvgPath.style.strokeDashoffset = (1200 * (1 - p)).toFixed(1);
+            var idx = Math.min(eduCards.length - 1, Math.floor(p * eduCards.length));
+            eduCards.forEach(function(c, i){
+              c.classList.toggle("lit", i <= idx);
+              c.classList.toggle("current", i === idx);
+              if (eduDots[i]) eduDots[i].classList.toggle("lit", i <= idx);
+            });
+            if (idx !== eduActiveIdx){ eduActiveIdx = idx; updateEduMeta(); }
+          }
+        }
+      });
+    }
+
+    /* 5. Full-width alternating Diagonal & Circular clip-path section mask transitions */
     document.querySelectorAll(".split-wipe").forEach(function(sec){
+      var mode = sec.getAttribute("data-wipe");
+      var fromClip = mode === "circle"
+        ? "circle(34% at 50% 0%)"
+        : "polygon(0% 9%, 100% 0%, 100% 100%, 0% 100%)";
+      var toClip = mode === "circle"
+        ? "circle(150% at 50% 50%)"
+        : "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
       gsap.fromTo(sec,
-        { clipPath: "inset(0% 10% 0% 10% round 20px)" },
-        { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.out",
-          scrollTrigger: { trigger: sec, start: "top 92%", end: "top 46%", scrub: 0.6 }
+        { clipPath: fromClip },
+        { clipPath: toClip, ease: "power2.out",
+          scrollTrigger: { trigger: sec, start: "top 94%", end: "top 44%", scrub: 0.55 }
         }
       );
     });
 
-    /* 6. Language cards spring pop-in (explicit fromTo -> opacity 1) */
+    /* 6. Language cards 3D flip-in (explicit fromTo -> opacity 1) */
     gsap.fromTo(".lang-card",
-      { scale: 0.9, y: 24, opacity: 0 },
-      { scale: 1, y: 0, opacity: 1, duration: 0.65, stagger: 0.09, ease: "back.out(1.4)", clearProps: "transform",
+      { rotateY: -22, scale: 0.92, y: 24, opacity: 0 },
+      { rotateY: 0, scale: 1, y: 0, opacity: 1, duration: 0.72, stagger: 0.1, ease: "back.out(1.35)", clearProps: "transform",
         scrollTrigger: { trigger: "#languages", start: "top 82%", once: true }
       }
     );
