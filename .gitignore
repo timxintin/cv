@@ -1,13 +1,13 @@
 個人履歷網站.html
 cloudflared*
-_tmp_*
 *.log
 *.tmp
-*.mp4
 *.png
 *.jpg
 *.jpeg
 *.webp
-!assets/walk/**/*.webp
 .DS_Store
 Thumbs.db
+
+*.mp4
+_tmp_*

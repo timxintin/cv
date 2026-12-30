@@ -8,6 +8,10 @@
 
 ## 2026-12-30
 
+### R15｜依使用者指示再次還原回上一版本（`ef6becb`／2026-12-29 晚間正式版）
+- 將 `index.html`（並同步 `個人履歷網站.html`）完整一字不差還原至上一版本 `ef6becb`（即 2026-12-29 晚間 `fed44e4` 正式版）。
+- 以 `git rm -r --cached assets/walk` 將 Walk-In 序列圖自 Git 版本庫移除（保留本機檔案不刪除），並提交推送至 `timxintin/cv` `main`（無 force push）。
+
 ### R14｜重製為 Walk-In 捲動影格序列履歷網站（10 段影片拆解 WebP 序列、11 站雙向捲動播放與無縫銜接）
 - **媒體處理與版本控管（`assets/walk/`）**：
   - 將使用者提供之 10 段實景運鏡影片複製保存於本地 `assets/walk/*.mp4`（原檔保留，並於 `.gitignore` 排除 `*.mp4` 不推上 GitHub）。
