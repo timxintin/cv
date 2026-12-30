@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="劉於廷 Yuting Liu — 個人履歷" />
 <meta name="twitter:description" content="長庚大學 MBA 與天然藥物雙碩士在學中，中英雙語精通（Duolingo 130 CEFR C1、TOEIC 755），具備跨領域行政、服務與網站／AI 專案開發經驗。" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307090e'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23c8a96e'/%3E%3Ctext x='30' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23f1f5f9'%3EYL%3C/text%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070b'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23d4b06a'/%3E%3Ctext x='30' y='43' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23f4f6fa'%3EYL%3C/text%3E%3C/svg%3E" />
 <title>劉於廷 Yuting Liu — 個人履歷</title>
 <script>
 (function(){
@@ -55,14 +55,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
 <style>
   :root{
-    --bg:#07090e; --surface:#101520; --ink:#f4f6fa; --muted:#cbd5e1; --faint:#94a3b8;
+    --bg:#05070b; --surface:#0e131d; --ink:#f4f6fa; --muted:#cbd5e1; --faint:#94a3b8;
     --line:rgba(244,246,250,.13); --line-strong:rgba(244,246,250,.24);
-    --accent:#6a98e8; --gold:#c8a96e; --gold-bright:#dfc38d; --gold-soft:rgba(200,169,110,.26);
-    --glass:rgba(7,9,14,.68); --glass-border:rgba(200,169,110,.34);
+    --accent:#6a98e8; --gold:#d4b06a; --gold-bright:#ebd099; --gold-soft:rgba(212,176,106,.28);
     --serif:"Cormorant Garamond","Noto Serif TC",Georgia,serif;
     --sans:"Archivo","Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -75,22 +75,22 @@
     --line:#e2e8f0; --line-strong:#cbd5e1; --accent:#1e4b8f; --gold:#9a7b45; --gold-bright:#7d6030;
   }
   *{box-sizing:border-box}
-  html{background:#07090e}
+  html{background:#05070b}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.66;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-  ::selection{background:var(--gold);color:#07090e}
+  ::selection{background:var(--gold);color:#05070b}
   a{color:inherit}
   button{font-family:inherit;cursor:pointer}
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
-  .skip-link{position:fixed;left:16px;top:-60px;z-index:260;background:var(--gold);color:#07090e;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip-link{position:fixed;left:16px;top:-60px;z-index:260;background:var(--gold);color:#05070b;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;transition:top .2s}
   .skip-link:focus{top:12px}
   .print-contact{display:none}
 
   /* ---------- FULL-SCREEN BLACK / WHITE INTRO CURTAIN ---------- */
   .intro-curtain{display:none;position:fixed;inset:0;z-index:240;cursor:pointer;overflow:hidden;user-select:none}
   html.js-intro .intro-curtain{display:block}
-  .intro-leaf{position:absolute;top:0;bottom:0;width:50.2%;background:#05070b;will-change:transform}
-  .intro-leaf-l{left:0;border-right:1px solid rgba(200,169,110,.28)}
-  .intro-leaf-r{right:0;border-left:1px solid rgba(200,169,110,.28)}
+  .intro-leaf{position:absolute;top:0;bottom:0;width:50.2%;background:#04060a;will-change:transform}
+  .intro-leaf-l{left:0;border-right:1px solid rgba(212,176,106,.28)}
+  .intro-leaf-r{right:0;border-left:1px solid rgba(212,176,106,.28)}
   :root[data-theme="light"] .intro-leaf{background:#ffffff;border-color:rgba(154,123,69,.28)}
   .intro-seam{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--gold),var(--accent),transparent);transform:translateX(-.5px) scaleY(0);transform-origin:center;z-index:2;pointer-events:none}
   .intro-center{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:18px;pointer-events:none}
@@ -104,7 +104,7 @@
   .intro-pct{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:#94a3b8;font-variant-numeric:tabular-nums}
 
   /* ---------- FIXED TOPBAR + ALWAYS-VISIBLE VIEW RESUME BUTTON ---------- */
-  .topbar{position:fixed;inset:0 0 auto 0;z-index:130;background:rgba(7,9,14,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,169,110,.20);color:#f4f6fa}
+  .topbar{position:fixed;inset:0 0 auto 0;z-index:130;background:rgba(5,7,11,.70);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,176,106,.20);color:#f4f6fa}
   .topbar-in{max-width:1400px;margin:0 auto;padding:0 var(--pad);height:62px;display:flex;align-items:center;gap:16px}
   .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
   .brand-crest{width:28px;height:28px;flex:0 0 auto;fill:none;stroke:var(--gold);stroke-width:1.2;overflow:visible}
@@ -114,110 +114,71 @@
   .brand-name{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.03em;line-height:1.1}
   .brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:#94a3b8;margin-top:2px}
   .top-right{display:flex;align-items:center;gap:10px;margin-left:auto}
-  .resume-jump{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.04em;padding:8px 16px;border-radius:999px;border:1px solid var(--gold);background:rgba(200,169,110,.15);color:#f8fafc;white-space:nowrap;transition:background .25s,color .25s,transform .2s var(--ease)}
-  .resume-jump:hover{background:var(--gold);color:#07090e;transform:translateY(-1px)}
+  .resume-jump{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.04em;padding:8px 16px;border-radius:999px;border:1px solid var(--gold);background:rgba(212,176,106,.15);color:#f8fafc;white-space:nowrap;transition:background .25s,color .25s,transform .2s var(--ease)}
+  .resume-jump:hover{background:var(--gold);color:#05070b;transform:translateY(-1px)}
   .icon-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid rgba(244,246,250,.20);background:rgba(15,23,42,.50);color:#f4f6fa;padding:0;transition:border-color .2s,color .2s}
   .icon-btn:hover{border-color:var(--gold);color:var(--gold)}
   .icon-btn svg{width:16px;height:16px;display:block}
   .lang-toggle{display:flex;gap:2px;border:1px solid rgba(244,246,250,.20);border-radius:999px;padding:2px;background:rgba(15,23,42,.50)}
   .lang-toggle button{border:0;background:transparent;color:#cbd5e1;font-size:12px;font-weight:600;padding:5px 11px;min-height:30px;min-width:42px;border-radius:999px;transition:background .2s,color .2s}
-  .lang-toggle button[aria-pressed="true"]{background:var(--gold);color:#07090e}
+  .lang-toggle button[aria-pressed="true"]{background:var(--gold);color:#05070b}
   .top-progress{position:absolute;left:0;bottom:-1px;height:1.5px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold))}
 
-  /* ---------- PEAR-GRADE MULTI-LAYER SPATIAL JOURNEY STAGE ---------- */
-  .journey{position:relative;background:#06080d;color:#f4f6fa}
-  .journey-track{position:relative;height:calc(13 * 235vh)}
-  .stage-fixed{position:fixed;inset:0;z-index:10;overflow:hidden;background:#06080d;perspective:1400px;pointer-events:auto;transition:opacity .45s ease}
+  /* ---------- THREE.JS 2.5D DEPTH STAGE + PORTAL RUSH + CENTERED HTML HUD ---------- */
+  .journey{position:relative;background:#04060a;color:#f4f6fa}
+  .journey-track{position:relative;height:calc(13 * 230vh)}
+  .stage-fixed{position:fixed;inset:0;z-index:10;overflow:hidden;background:#04060a;pointer-events:auto;transition:opacity .45s ease}
   .stage-fixed.hidden{opacity:0;pointer-events:none}
 
-  /* Ambient deep architectural canvas behind collage frames (generous negative space) */
-  .stage-backdrop{position:absolute;inset:0;z-index:1;pointer-events:none;background:
-    radial-gradient(ellipse 75% 65% at 50% 48%,rgba(200,169,110,.07),transparent 70%),
-    radial-gradient(circle at 18% 20%,rgba(91,146,238,.05),transparent 52%),
-    linear-gradient(180deg,#05070b 0%,#080c14 52%,#05070b 100%)}
+  /* Three.js WebGL 2.5D Canvas */
+  .webgl-stage{position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block}
 
-  /* Individual scene container */
-  .scene{position:absolute;inset:0;z-index:5;opacity:0;visibility:hidden;overflow:hidden;will-change:transform,opacity,clip-path}
-  .scene.is-visible{visibility:visible}
+  /* Fallback CSS scene image layer (only shown if WebGL unavailable or prefers-reduced-motion) */
+  .fallback-bg{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .35s ease}
+  html.no-webgl .fallback-bg{opacity:1}
+  html.no-webgl .webgl-stage{display:none}
 
-  /* 3D spatial rig holding independent parallax & collage layers */
-  .scene-rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform,filter}
+  /* Dramatic moody dark-stage vignette & subtle edge rim framing */
+  .moody-vignette{position:absolute;inset:0;z-index:5;pointer-events:none;background:
+    radial-gradient(ellipse 78% 74% at 50% 50%,transparent 38%,rgba(3,5,9,.52) 78%,rgba(2,3,6,.88) 100%)}
 
-  /* Layer 1: Deep ambient atmosphere backdrop (slowest parallax, wide bleed so pans never expose blank edges) */
-  .layer-bg{position:absolute;inset:-8%;z-index:1;pointer-events:none;will-change:transform;opacity:.34;filter:blur(18px) saturate(.88) brightness(.58)}
-  .layer-bg img{width:100%;height:100%;object-fit:cover;display:block}
+  /* Act II Dimmer Scrim synced smoothly over WebGL canvas while centered resume text floats in */
+  .stage-dimmer{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;background:
+    radial-gradient(ellipse 72% 70% at 50% 50%,rgba(4,6,11,.76) 0%,rgba(4,6,11,.56) 62%,rgba(4,6,11,.36) 100%);will-change:opacity}
 
-  /* Layer 2: Framed Midground Architectural Collage Plate (editorial negative space around it on desktop, crisp 1:1 native sharpness!) */
-  .layer-mid{position:absolute;inset:82px clamp(38px,5.6vw,92px) 44px clamp(38px,5.6vw,92px);z-index:3;border-radius:4px;overflow:hidden;box-shadow:0 32px 90px rgba(0,0,0,.72),0 0 0 1px rgba(200,169,110,.26);background:#080b12;will-change:transform,opacity,filter}
-  .layer-mid::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 68px rgba(5,7,11,.52);border:1px solid rgba(244,246,250,.07)}
-  .scene-photo{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:50% 50%;display:block;will-change:transform,opacity}
-
-  /* Layer 3: Architectural Blueprint / Gold Wireframe Layer (OpenCV extracted RGBA + drafting vectors) */
-  .layer-bp{position:absolute;inset:82px clamp(38px,5.6vw,92px) 44px clamp(38px,5.6vw,92px);z-index:4;pointer-events:none;opacity:0;border:1px solid rgba(200,169,110,.42);background:
-    linear-gradient(rgba(200,169,110,.06) 1px,transparent 1px) 0 0/36px 36px,
-    linear-gradient(90deg,rgba(200,169,110,.06) 1px,transparent 1px) 0 0/36px 36px,
-    rgba(6,9,15,.88);will-change:transform,opacity}
-  .bp-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:screen}
-  .bp-vectors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.62}
-  .bp-vectors circle,.bp-vectors line,.bp-vectors rect{fill:none;stroke:rgba(200,169,110,.55);stroke-width:.75}
-  .bp-vectors .dash{stroke-dasharray:5 5}
-
-  /* Layer 4: Foreground Architectural Framing & Light Grazing Layer (faster parallax) */
-  .layer-fg{position:absolute;inset:68px clamp(20px,3.6vw,60px) 28px clamp(20px,3.6vw,60px);z-index:6;pointer-events:none;will-change:transform,opacity}
-  .fg-corner{position:absolute;width:22px;height:22px;border-color:rgba(200,169,110,.58);border-style:solid;border-width:0}
-  .fg-corner.tl{top:0;left:0;border-top-width:1px;border-left-width:1px}
-  .fg-corner.tr{top:0;right:0;border-top-width:1px;border-right-width:1px}
-  .fg-corner.bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
-  .fg-corner.br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
-  .fg-light-beam{position:absolute;inset:-10%;background:linear-gradient(112deg,transparent 24%,rgba(223,195,141,.09) 47%,rgba(255,255,255,.04) 51%,transparent 72%);transform:translateX(-70%);will-change:transform,opacity}
-
-  /* Layer 5: Native 2560x1440 RGBA Hollow Cutout Portals & Object-Edge Wipers (shared overlay stage) */
-  .portal-overlay{position:absolute;inset:0;z-index:18;pointer-events:none;overflow:hidden}
-  .portal-cutout{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transform-origin:50% 50%;will-change:transform,opacity}
-  .portal-cutout.active{visibility:visible}
-  /* Specular glass refraction band & warm optical bloom overlays for seamless transitions */
-  .fx-refraction{position:absolute;inset:-15%;z-index:17;pointer-events:none;opacity:0;background:linear-gradient(108deg,transparent 34%,rgba(244,246,250,.06) 44%,rgba(223,195,141,.30) 49.5%,rgba(255,255,255,.22) 51%,rgba(106,152,232,.10) 56%,transparent 66%);will-change:transform,opacity}
-  .fx-bloom{position:absolute;inset:0;z-index:17;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 48%,rgba(223,195,141,.32),rgba(12,16,26,.15) 68%,transparent 100%);will-change:opacity}
-
-  /* Act II Scene Dimmer Veil (darkens scene smoothly while centered resume text floats in) */
-  .scene-dimmer{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;background:radial-gradient(ellipse 76% 74% at 50% 50%,rgba(5,7,12,.76) 0%,rgba(5,7,12,.60) 58%,rgba(5,7,12,.42) 100%);will-change:opacity}
-
-  /* Topmost Ultra-Fine Hairline SVG Editorial Grid (0.6px low opacity, PEAR luxury craftsmanship) */
-  .svg-grid-overlay{position:absolute;inset:0;z-index:22;pointer-events:none;opacity:.22}
-  .svg-grid-overlay line{stroke:rgba(200,169,110,.46);stroke-width:.6;vector-effect:non-scaling-stroke}
+  /* Topmost ultra-fine 0.6px SVG drafting grid overlay */
+  .svg-grid-overlay{position:absolute;inset:0;z-index:12;pointer-events:none;opacity:.18}
+  .svg-grid-overlay line{stroke:rgba(212,176,106,.48);stroke-width:.6;vector-effect:non-scaling-stroke}
   .svg-grid-overlay rect,.svg-grid-overlay circle{fill:none;stroke:rgba(244,246,250,.24);stroke-width:.55;vector-effect:non-scaling-stroke}
-  .stage-index-tag{position:absolute;left:clamp(22px,4vw,52px);bottom:14px;z-index:24;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:rgba(200,169,110,.72);pointer-events:none}
+  .stage-index-tag{position:absolute;left:clamp(22px,4vw,52px);bottom:14px;z-index:16;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:rgba(212,176,106,.74);pointer-events:none}
 
-  /* Subtle gold dust particles canvas (desktop only, pauses when hidden) */
-  .fx-particles{position:absolute;inset:0;z-index:20;width:100%;height:100%;pointer-events:none;opacity:.45}
-
-  /* ---------- DEAD-CENTER EDITORIAL RESUME STAGE CONTENT ---------- */
-  .scene-hud{position:absolute;inset:68px var(--pad) 28px var(--pad);z-index:25;display:grid;place-items:center;pointer-events:none}
-  .scene-card{position:relative;pointer-events:none;width:min(680px,100%);max-height:calc(100svh - 104px);overflow-y:auto;text-align:center;padding:30px 36px;border-radius:16px;background:rgba(7,10,16,.56);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(200,169,110,.30);box-shadow:0 28px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(22px);will-change:opacity,transform}
+  /* ---------- DEAD-CENTER HTML RESUME OVERLAY (13 STATIONS) ---------- */
+  .scene{position:absolute;inset:0;z-index:20;opacity:0;visibility:hidden;pointer-events:none}
+  .scene.is-visible{visibility:visible;opacity:1}
+  .scene-hud{position:absolute;inset:68px var(--pad) 28px var(--pad);display:grid;place-items:center;pointer-events:none}
+  .scene-card{position:relative;pointer-events:none;width:min(680px,100%);max-height:calc(100svh - 104px);overflow-y:auto;text-align:center;padding:30px 36px;border-radius:16px;background:rgba(6,8,14,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(212,176,106,.32);box-shadow:0 28px 84px rgba(0,0,0,.62),0 0 42px rgba(212,176,106,.06);opacity:0;transform:translateY(22px);will-change:opacity,transform}
   .scene-card.is-interactive{pointer-events:auto}
-  .scene-card::before{content:"";position:absolute;left:50%;top:0;width:120px;height:1.5px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .scene-card::before{content:"";position:absolute;left:50%;top:0;width:130px;height:1.5px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold-bright),transparent)}
   .scene-card.compact{width:min(560px,100%)}
 
-  /* Line-by-line staggered scroll reveal children */
   .stagger-line{will-change:opacity,transform}
-
   .sc-kicker{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-  .sc-kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .sc-kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
   .sc-title{margin:0;font-family:var(--serif);font-size:clamp(26px,3.1vw,38px);font-weight:700;line-height:1.18;color:#ffffff;letter-spacing:.015em}
   .sc-sub{margin:8px 0 0;font-size:15px;font-weight:600;color:#e2e8f0;letter-spacing:.01em}
   .sc-when-wrap{margin-top:10px}
-  .sc-when{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gold-bright);border:1px solid rgba(200,169,110,.38);border-radius:999px;padding:3px 13px;background:rgba(200,169,110,.08)}
+  .sc-when{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gold-bright);border:1px solid rgba(212,176,106,.38);border-radius:999px;padding:3px 13px;background:rgba(212,176,106,.09)}
   .sc-body{margin:14px auto 0;max-width:44em;font-size:14.5px;color:#dbe3ee;line-height:1.7}
   .sc-list{list-style:none;margin:14px auto 0;padding:0;display:grid;gap:7px;max-width:42em;text-align:center}
-  .sc-list li{font-size:13.8px;color:#dbe3ee;line-height:1.58;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.025);border:1px solid rgba(244,246,250,.06)}
+  .sc-list li{font-size:13.8px;color:#dbe3ee;line-height:1.58;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.028);border:1px solid rgba(244,246,250,.065)}
   .sc-pill-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
   .sc-pill{font-family:var(--mono);font-size:11.5px;padding:4px 11px;border-radius:999px;border:1px solid rgba(244,246,250,.22);background:rgba(255,255,255,.06);color:#f1f5f9}
   .sc-lang-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-  .sc-lang-box{padding:11px 12px;border-radius:12px;border:1px solid rgba(200,169,110,.24);background:rgba(255,255,255,.04);text-align:center}
+  .sc-lang-box{padding:11px 12px;border-radius:12px;border:1px solid rgba(212,176,106,.24);background:rgba(255,255,255,.04);text-align:center}
   .sc-lang-box b{display:block;font-family:var(--serif);font-size:18px;color:#ffffff}
   .sc-lang-box span{font-family:var(--mono);font-size:11.5px;color:var(--gold-bright)}
   .sc-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px;align-items:center}
-  .sc-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;padding:9px 17px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#07090e;transition:opacity .2s,transform .2s}
+  .sc-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;padding:9px 17px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#05070b;transition:opacity .2s,transform .2s}
   .sc-btn:hover{opacity:.92;transform:translateY(-1px)}
   .sc-btn-ghost{background:rgba(255,255,255,.04);color:#f4f6fa;border-color:rgba(244,246,250,.32)}
   .sc-btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
@@ -226,11 +187,11 @@
   .journey-rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:115;display:flex;flex-direction:column;align-items:flex-end;gap:7px;transition:opacity .35s ease}
   .journey-rail.hidden{opacity:0;pointer-events:none}
   .rail-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;padding:3px 4px;color:#cbd5e1}
-  .rail-btn span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;background:rgba(7,9,14,.86);padding:2px 8px;border-radius:999px;border:1px solid rgba(200,169,110,.30);white-space:nowrap}
+  .rail-btn span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;background:rgba(5,7,11,.88);padding:2px 8px;border-radius:999px;border:1px solid rgba(212,176,106,.32);white-space:nowrap}
   .rail-btn:hover span,.rail-btn.on span{opacity:1;transform:none;color:var(--gold)}
   .rail-btn i{width:6px;height:6px;border-radius:99px;background:rgba(244,246,250,.34);transition:all .3s var(--ease)}
-  .rail-btn.on i{width:18px;background:var(--gold)}
-  .scroll-cue{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:rgba(244,246,250,.80);background:rgba(7,9,14,.68);border:1px solid rgba(200,169,110,.34);padding:5px 14px;border-radius:999px;pointer-events:none;transition:opacity .35s}
+  .rail-btn.on i{width:18px;background:var(--gold);box-shadow:0 0 10px rgba(212,176,106,.6)}
+  .scroll-cue{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:rgba(244,246,250,.82);background:rgba(5,7,11,.70);border:1px solid rgba(212,176,106,.36);padding:5px 14px;border-radius:999px;pointer-events:none;transition:opacity .35s}
   .scroll-cue.hidden{opacity:0}
 
   /* ---------- CLEAN, READABLE FULL RESUME SECTION (#resume-view) ---------- */
@@ -244,7 +205,7 @@
   .rv-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
   .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;padding:10px 20px;border-radius:999px;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s}
   .btn-solid{background:var(--ink);color:var(--bg)}
-  .btn-solid:hover{background:var(--gold);border-color:var(--gold);color:#07090e}
+  .btn-solid:hover{background:var(--gold);border-color:var(--gold);color:#05070b}
   .btn-subtle{border-color:var(--line-strong);background:var(--surface);color:var(--muted)}
   .btn-subtle:hover{border-color:var(--gold);color:var(--ink)}
   .rv-meta{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
@@ -287,7 +248,7 @@
   .rv-mail{font-family:var(--serif);font-size:clamp(22px,3vw,30px);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px}
   footer{padding:28px 0 12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--faint)}
 
-  .toast{position:fixed;left:50%;bottom:24px;z-index:260;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--gold);color:#07090e;font-size:13px;font-weight:700;padding:9px 18px;border-radius:999px;transition:opacity .25s,transform .25s var(--ease)}
+  .toast{position:fixed;left:50%;bottom:24px;z-index:260;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--gold);color:#05070b;font-size:13px;font-weight:700;padding:9px 18px;border-radius:999px;transition:opacity .25s,transform .25s var(--ease)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
   @media (max-width:900px){
@@ -299,12 +260,10 @@
     .resume-jump{padding:7px 11px;font-size:12px}
     .icon-btn{width:32px;height:32px}
     .lang-toggle button{min-width:34px;padding:4px 8px;font-size:11.5px}
-    .layer-bg,.fx-particles,.journey-rail,.stage-index-tag{display:none!important}
-    .layer-mid,.layer-bp{inset:72px 14px 22px 14px;border-radius:8px}
-    .layer-fg{inset:66px 8px 16px 8px}
-    .svg-grid-overlay{opacity:.13}
+    .journey-rail,.stage-index-tag{display:none!important}
+    .svg-grid-overlay{opacity:.12}
     .scene-hud{inset:72px 16px 24px 16px;place-items:center}
-    .scene-card,.scene-card.compact{width:100%;max-width:100%;padding:18px 16px;max-height:calc(100svh - 104px);background:rgba(6,9,15,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .scene-card,.scene-card.compact{width:100%;max-width:100%;padding:18px 16px;max-height:calc(100svh - 104px);background:rgba(5,7,12,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
     .sc-title{font-size:22px}
     .sc-sub{font-size:13.5px}
     .sc-body{font-size:13px;line-height:1.56;margin-top:10px}
@@ -321,10 +280,10 @@
     .rv-lang-grid,.rv-two-col{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
-    .intro-curtain,.fx-particles,.portal-overlay,.fx-refraction,.fx-bloom{display:none!important}
-    .scene-rig,.layer-bg,.layer-mid,.layer-fg,.scene-photo,.scene-card,.stagger-line{transform:none!important;filter:none!important}
+    .intro-curtain,.webgl-stage{display:none!important}
+    .fallback-bg{opacity:1!important}
+    .scene-card,.stagger-line{transform:none!important}
   }
   @media print{
     :root,:root[data-theme="dark"]{--bg:#ffffff;--surface:#ffffff;--ink:#0f172a;--muted:#334155;--faint:#475569;--line:#cbd5e1;--line-strong:#94a3b8;--accent:#0f172a;--gold:#0f172a}
@@ -389,13 +348,21 @@
 <main id="top">
 
 <!-- ===================================================================== -->
-<!-- MULTI-LAYER SPATIAL JOURNEY (13 SCENES · 12 UNIQUE SEAMLESS WIPES)    -->
+<!-- THREE.JS 2.5D DEPTH STAGE + 12 PORTAL RUSHES + CENTERED 3-ACT RESUME  -->
 <!-- ===================================================================== -->
 <section class="journey" id="journey" aria-label="第一人稱履歷旅程">
   <div class="journey-track" id="journeyTrack"></div>
 
   <div class="stage-fixed" id="stageFixed">
-    <div class="stage-backdrop" aria-hidden="true"></div>
+    <!-- Fallback image if WebGL disabled or reduced-motion -->
+    <img class="fallback-bg" id="fallbackBg" src="assets/train/01-edu-juntendo.webp" alt="" decoding="async" />
+
+    <!-- Three.js 2.5D Depth-Displaced WebGL Canvas -->
+    <canvas class="webgl-stage" id="webglStage" aria-hidden="true"></canvas>
+
+    <!-- Moody dark-stage vignette + Act II centered reading dimmer -->
+    <div class="moody-vignette" aria-hidden="true"></div>
+    <div class="stage-dimmer" id="stageDimmer" aria-hidden="true"></div>
 
     <!-- Topmost ultra-fine 0.6px SVG drafting grid overlay -->
     <svg class="svg-grid-overlay" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
@@ -403,38 +370,16 @@
       <line x1="1372" y1="0" x2="1372" y2="900"/>
       <line x1="0" y1="76" x2="1440" y2="76"/>
       <line x1="0" y1="858" x2="1440" y2="858"/>
-      <line x1="480" y1="76" x2="480" y2="858" stroke-opacity=".28"/>
-      <line x1="960" y1="76" x2="960" y2="858" stroke-opacity=".28"/>
-      <line x1="68" y1="467" x2="1372" y2="467" stroke-opacity=".22"/>
       <line x1="720" y1="64" x2="720" y2="96"/>
       <line x1="720" y1="840" x2="720" y2="872"/>
-      <circle cx="720" cy="467" r="18" stroke-opacity=".24"/>
+      <circle cx="720" cy="467" r="18" stroke-opacity=".22"/>
       <rect x="68" y="76" width="1304" height="782"/>
     </svg>
 
     <div class="stage-index-tag" id="stageIndexTag" aria-hidden="true">01 / 13</div>
-    <canvas class="fx-particles" id="fxParticles" aria-hidden="true"></canvas>
-
-    <!-- Native 2560x1440 RGBA Hollow Cutout Portals & Optical Transition Overlays -->
-    <div class="portal-overlay" aria-hidden="true">
-      <img class="portal-cutout" id="fgSkylight" data-fg="assets/train/fg-skylight.webp" alt="" decoding="async" />
-      <img class="portal-cutout" id="fgAtrium" data-fg="assets/train/fg-atrium.webp" alt="" decoding="async" />
-      <img class="portal-cutout" id="fgPortal" data-fg="assets/train/fg-portal.webp" alt="" decoding="async" />
-      <img class="portal-cutout" id="fgPillar" data-fg="assets/train/fg-pillar.webp" alt="" decoding="async" />
-      <img class="portal-cutout" id="fgMullion" data-fg="assets/train/fg-mullion.webp" alt="" decoding="async" />
-    </div>
-    <div class="fx-refraction" id="fxRefraction" aria-hidden="true"></div>
-    <div class="fx-bloom" id="fxBloom" aria-hidden="true"></div>
 
     <!-- SCENE 01: JUNTENDO UNIVERSITY TOKYO CAMPUS + HERO -->
     <article class="scene is-visible" data-idx="0" data-slug="01-edu-juntendo">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" fetchpriority="high" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><circle cx="500" cy="281" r="190" class="dash"/><line x1="0" y1="281" x2="1000" y2="281" class="dash"/><line x1="500" y1="0" x2="500" y2="562" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>01 / 13</span> · <span data-zh="學歷" data-en="Education">學歷</span></div>
@@ -452,13 +397,6 @@
 
     <!-- SCENE 02: CHANG GUNG UNIVERSITY MBA ATRIUM -->
     <article class="scene" data-idx="1" data-slug="02-edu-cgu-mba">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><circle cx="500" cy="281" r="210" class="dash"/><rect x="140" y="70" width="720" height="422" class="dash"/><line x1="140" y1="70" x2="860" y2="492" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card compact">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>02 / 13</span> · <span data-zh="學歷" data-en="Education">學歷</span></div>
@@ -471,13 +409,6 @@
 
     <!-- SCENE 03: CHANG GUNG UNIVERSITY NATURAL PRODUCTS LAB -->
     <article class="scene" data-idx="2" data-slug="03-edu-cgu-natural-medicine">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><circle cx="500" cy="281" r="165" class="dash"/><circle cx="500" cy="281" r="245"/><line x1="500" y1="0" x2="500" y2="562" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card compact">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>03 / 13</span> · <span data-zh="學歷" data-en="Education">學歷</span></div>
@@ -490,13 +421,6 @@
 
     <!-- SCENE 04: CGUST NUTRITION PAVILION -->
     <article class="scene" data-idx="3" data-slug="04-edu-cgust-nutrition">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><rect x="180" y="90" width="640" height="382" class="dash"/><line x1="0" y1="281" x2="1000" y2="281" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card compact">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>04 / 13</span> · <span data-zh="學歷" data-en="Education">學歷</span></div>
@@ -509,13 +433,6 @@
 
     <!-- SCENE 05: TWILIGHT PLATFORM · LANGUAGES -->
     <article class="scene" data-idx="4" data-slug="05-transition-platform">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><circle cx="500" cy="281" r="180" class="dash"/><line x1="120" y1="490" x2="880" y2="72" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>05 / 13</span> · <span data-zh="語言能力" data-en="Languages">語言能力</span></div>
@@ -536,13 +453,6 @@
 
     <!-- SCENE 06: THRESHOLD · EXPERIENCE & LEADERSHIP OVERVIEW -->
     <article class="scene" data-idx="5" data-slug="06-boarding-train">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><rect x="260" y="60" width="480" height="442" class="dash"/><line x1="500" y1="0" x2="500" y2="562" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card compact">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>06 / 13</span></div>
@@ -554,13 +464,6 @@
 
     <!-- SCENE 07: WORK 01 · CGU STUDENT AFFAIRS -->
     <article class="scene" data-idx="6" data-slug="07-work-student-affairs">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><circle cx="500" cy="281" r="195" class="dash"/><line x1="0" y1="281" x2="1000" y2="281" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>07 / 13</span> · <span data-zh="工作經歷" data-en="Experience">工作經歷</span></div>
@@ -580,13 +483,6 @@
 
     <!-- SCENE 08: WORK 02 · TAOYUAN INTERNATIONAL AIRPORT -->
     <article class="scene" data-idx="7" data-slug="08-work-airport">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><circle cx="680" cy="240" r="140" class="dash"/><line x1="0" y1="340" x2="1000" y2="340" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>08 / 13</span> · <span data-zh="工作經歷" data-en="Experience">工作經歷</span></div>
@@ -604,13 +500,6 @@
 
     <!-- SCENE 09: WORK 03 · UNI-PRESIDENT CUSTOMER SERVICE -->
     <article class="scene" data-idx="8" data-slug="09-work-customer-service">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><rect x="160" y="90" width="680" height="382" class="dash"/><circle cx="500" cy="281" r="150"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>09 / 13</span> · <span data-zh="工作經歷" data-en="Experience">工作經歷</span></div>
@@ -628,13 +517,6 @@
 
     <!-- SCENE 10: WORK 04 · WANFANG HOSPITAL NUTRITION INTERN -->
     <article class="scene" data-idx="9" data-slug="10-work-hospital">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><circle cx="420" cy="281" r="175" class="dash"/><line x1="0" y1="281" x2="1000" y2="281" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>10 / 13</span> · <span data-zh="工作經歷" data-en="Experience">工作經歷</span></div>
@@ -651,13 +533,6 @@
 
     <!-- SCENE 11: WORK 05 · CGUST STREET DANCE CLUB LEADER -->
     <article class="scene" data-idx="10" data-slug="11-work-club-leadership">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><circle cx="500" cy="281" r="205" class="dash"/><line x1="120" y1="80" x2="880" y2="482" class="dash"/><line x1="500" y1="0" x2="500" y2="562" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>11 / 13</span> · <span data-zh="社團領導" data-en="Leadership">社團領導</span></div>
@@ -675,13 +550,6 @@
 
     <!-- SCENE 12: WORK 06 · ADDITIONAL EXPERIENCE & TRAINING -->
     <article class="scene" data-idx="11" data-slug="12-work-other-experience">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><rect x="150" y="75" width="700" height="412" class="dash"/><circle cx="500" cy="281" r="165" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>12 / 13</span> · <span data-zh="其他經歷與培訓" data-en="Additional Experience &amp; Training">其他經歷與培訓</span></div>
@@ -699,13 +567,6 @@
 
     <!-- SCENE 13: DESTINATION OCEAN HORIZON · CONTACT -->
     <article class="scene" data-idx="12" data-slug="13-contact">
-      <div class="scene-rig">
-        <div class="layer-bg"><img class="js-bg" alt="" decoding="async" /></div>
-        <div class="layer-mid"><img class="scene-photo js-photo" alt="" decoding="async" /></div>
-        <div class="layer-bp"><img class="bp-img js-bp" alt="" decoding="async" /><svg class="bp-vectors" viewBox="0 0 1000 562" preserveAspectRatio="none"><line x1="0" y1="275" x2="1000" y2="275" class="dash"/><circle cx="500" cy="275" r="160" class="dash"/></svg></div>
-        <div class="layer-fg"><span class="fg-corner tl"></span><span class="fg-corner tr"></span><span class="fg-corner bl"></span><span class="fg-corner br"></span><div class="fg-light-beam"></div></div>
-      </div>
-      <div class="scene-dimmer"></div>
       <div class="scene-hud">
         <div class="scene-card">
           <div class="sc-kicker stagger-line"><i class="dot"></i><span>13 / 13</span> · <span data-zh="聯絡方式" data-en="Get in Touch">聯絡方式</span></div>
@@ -983,42 +844,58 @@
   var journey = document.getElementById("journey");
   var journeyTrack = document.getElementById("journeyTrack");
   var stageFixed = document.getElementById("stageFixed");
+  var stageDimmer = document.getElementById("stageDimmer");
+  var fallbackBg = document.getElementById("fallbackBg");
   var journeyRail = document.getElementById("journeyRail");
   var scrollCue = document.getElementById("scrollCue");
   var topProgress = document.getElementById("topProgress");
   var stageIndexTag = document.getElementById("stageIndexTag");
 
-  var fgSkylight = document.getElementById("fgSkylight");
-  var fgAtrium = document.getElementById("fgAtrium");
-  var fgPortal = document.getElementById("fgPortal");
-  var fgPillar = document.getElementById("fgPillar");
-  var fgMullion = document.getElementById("fgMullion");
-  var allPortals = [fgSkylight, fgAtrium, fgPortal, fgPillar, fgMullion];
-  var fxRefraction = document.getElementById("fxRefraction");
-  var fxBloom = document.getElementById("fxBloom");
-
   var totalScenes = scenes.length;
   var currentIdx = -1;
 
-  /* Pre-cache scene DOM references for 60fps zero-layout-thrash rendering */
   var sceneRefs = scenes.map(function(sc){
     return {
       el: sc,
       slug: sc.getAttribute("data-slug"),
-      rig: sc.querySelector(".scene-rig"),
-      bg: sc.querySelector(".layer-bg"),
-      bgImg: sc.querySelector(".js-bg"),
-      mid: sc.querySelector(".layer-mid"),
-      photo: sc.querySelector(".js-photo"),
-      bp: sc.querySelector(".layer-bp"),
-      bpImg: sc.querySelector(".js-bp"),
-      fg: sc.querySelector(".layer-fg"),
-      beam: sc.querySelector(".fg-light-beam"),
-      dimmer: sc.querySelector(".scene-dimmer"),
       card: sc.querySelector(".scene-card"),
       lines: Array.prototype.slice.call(sc.querySelectorAll(".stagger-line"))
     };
   });
+
+  /* =========================================================================
+     12 DISTINCT PORTAL TARGETS & RUSH VECTORS (1 per station transition 0..11)
+     uv: [x, y] in Three.js texture UV (0,0 = bottom-left; 1,1 = top-right)
+     shape: [scaleX, scaleY] of portal aperture; angle: rotation rad; roll: camera banking rad
+     ========================================================================= */
+  var PORTALS = [
+    /* 01 -> 02: Overhead linear canopy light & upper sky slit (UPWARD pitch) */
+    { uv: [0.50, 0.82], shape: [1.9, 0.85], angle: 0.0,  roll:  0.07 },
+    /* 02 -> 03: Central double-height glass curtain-wall pane above X-staircase */
+    { uv: [0.50, 0.55], shape: [1.0, 1.25], angle: 0.0,  roll: -0.09 },
+    /* 03 -> 04: Glowing amber botanical extract glass vessel on foreground left bench */
+    { uv: [0.45, 0.31], shape: [0.78, 1.38], angle: 0.08, roll:  0.11 },
+    /* 04 -> 05: Illuminated wet-stone floor seam leading into gallery threshold (LOW GROUND RUSH) */
+    { uv: [0.50, 0.22], shape: [2.1, 0.68], angle: 0.0,  roll: -0.06 },
+    /* 05 -> 06: Warm-lit open brass train doorway slit on the right (RIGHTWARD BANK) */
+    { uv: [0.79, 0.47], shape: [0.60, 1.65], angle: 0.0,  roll: -0.14 },
+    /* 06 -> 07: Recessed circular ceiling lamp dome in vestibule corridor (STEEP UPWARD ARC) */
+    { uv: [0.50, 0.86], shape: [1.0, 1.0],  angle: 0.0,  roll:  0.10 },
+    /* 07 -> 08: Left panoramic window overlooking twilight campus (HARD LEFTWARD WINDOW DIVE) */
+    { uv: [0.12, 0.58], shape: [1.30, 1.05], angle: -0.06, roll: 0.14 },
+    /* 08 -> 09: Distant glowing Airport Control Tower beacon on right horizon (TELEPHOTO EYE RUSH) */
+    { uv: [0.835, 0.57], shape: [0.92, 1.12], angle: 0.0,  roll: -0.12 },
+    /* 09 -> 10: Matte-obsidian laptop seam & golden brass desk reflection (DOWN-RIGHT DEVICE DIVE) */
+    { uv: [0.53, 0.21], shape: [1.85, 0.75], angle: -0.22, roll: 0.12 },
+    /* 10 -> 11: Hanging glowing brass pendant lamp aperture upper-right (UP-RIGHT SPIRAL RUSH) */
+    { uv: [0.57, 0.75], shape: [1.22, 0.88], angle: 0.10, roll:  0.16 },
+    /* 11 -> 12: Off-center arched inter-carriage portal doorway (CORRIDOR TUNNEL SPRINT) */
+    { uv: [0.67, 0.51], shape: [0.76, 1.44], angle: 0.0,  roll: -0.10 },
+    /* 12 -> 13: Left Gothic courtyard arched window opening onto twilight ocean horizon */
+    { uv: [0.12, 0.59], shape: [1.20, 1.15], angle: 0.05, roll:  0.13 },
+    /* 13 (Destination anchor: calm ocean horizon glow) */
+    { uv: [0.50, 0.54], shape: [1.6, 0.9],  angle: 0.0,  roll:  0.0 }
+  ];
 
   var chapterLabels = [
     { zh: "01 順天堂大學", en: "01 Juntendo" },
@@ -1036,7 +913,6 @@
     { zh: "13 聯絡方式", en: "13 Contact" }
   ];
 
-  /* Build right-side chapter rail (clicking jumps directly into the reading plateau of that station) */
   var railBtns = chapterLabels.map(function(lbl, idx){
     var b = document.createElement("button");
     b.type = "button";
@@ -1052,372 +928,464 @@
     return b;
   });
 
-  /* Responsive lazy loader & smart lookahead preloader (desktop vs mobile WebP + blueprints + 2560x1440 portals) */
-  var loadedMode = {};
-  var portalsLoaded = false;
-  function loadPortalsIfNeeded(){
-    if (portalsLoaded || mobileMQ.matches || reduced) return;
-    portalsLoaded = true;
-    allPortals.forEach(function(img){
-      if (img && img.getAttribute("data-fg")){
-        img.src = img.getAttribute("data-fg");
-        img.removeAttribute("data-fg");
-      }
-    });
-  }
-  function ensureSceneLoaded(idx){
-    if (idx < 0 || idx >= totalScenes) return;
-    var isMob = mobileMQ.matches;
-    var modeKey = isMob ? "m" : "d";
-    if (loadedMode[idx] === modeKey) return;
-    loadedMode[idx] = modeKey;
-    var ref = sceneRefs[idx];
-    var photoSrc = "assets/train/" + ref.slug + (isMob ? "-mobile.webp" : ".webp");
-    if (ref.photo) ref.photo.src = photoSrc;
-    if (!isMob && ref.bgImg) ref.bgImg.src = "assets/train/" + ref.slug + "-mobile.webp";
-    if (ref.bpImg && (idx === 1 || idx === 2 || idx === 10 || idx === 11 || !isMob)){
-      ref.bpImg.src = "assets/train/" + ref.slug + "-bp.webp";
-    }
-    loadPortalsIfNeeded();
-  }
-  function preloadAround(idx){
-    ensureSceneLoaded(idx);
-    ensureSceneLoaded(idx + 1);
-    ensureSceneLoaded(idx + 2);
-    ensureSceneLoaded(idx - 1);
-  }
-  preloadAround(0);
-
-  /* Subtle mouse parallax on desktop for true multi-layer 3D depth */
-  var mouseX = 0, mouseY = 0, targetMX = 0, targetMY = 0;
-  if (!reduced){
-    window.addEventListener("pointermove", function(e){
-      if (mobileMQ.matches) return;
-      targetMX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      targetMY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-    }, { passive: true });
-  }
-
   function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
   function easeInOut(t){ return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
 
-  function resetSceneDOM(ref){
-    ref.el.classList.remove("is-visible");
-    ref.el.style.opacity = "0";
-    ref.el.style.clipPath = "none";
-    ref.el.style.zIndex = "5";
-    ref.card.classList.remove("is-interactive");
-  }
-
-  function resetOverlays(){
-    for (var k = 0; k < allPortals.length; k++){
-      var p = allPortals[k];
-      if (!p) continue;
-      p.classList.remove("active");
-      p.style.opacity = "0";
-      p.style.transform = "none";
-    }
-    if (fxRefraction){ fxRefraction.style.opacity = "0"; fxRefraction.style.transform = "none"; }
-    if (fxBloom){ fxBloom.style.opacity = "0"; }
-  }
-
-  /* Apply multi-layer internal parallax & 3-Act centered resume rhythm to a scene */
-  function applyInternalActState(ref, local, isLast, isMob){
-    /* Act 1 (0.00..0.24): Full unobstructed architecture/space showcase
-       Act 2 (0.24..0.74): Background dims + subtle blur; centered resume rises line-by-line & plateaus
-       Act 3 (0.74..1.00): Resume fades out, background restores full sharpness & brightness for transition */
-    var dimIn = clamp01((local - 0.22) / 0.11);
-    var dimOut = isLast ? 1 : (1 - clamp01((local - 0.64) / 0.10));
-    var dimLevel = easeInOut(Math.min(dimIn, dimOut));
-
-    ref.dimmer.style.opacity = dimLevel.toFixed(3);
-
-    /* Subtle continuous multi-layer camera breathing across the whole station */
-    var pushPhoto = 1.0 + local * 0.055;
-    var mx = isMob ? 0 : mouseX;
-    var my = isMob ? 0 : mouseY;
-
-    if (!isMob && ref.bg){
-      ref.bg.style.transform = "translate3d(" + (-mx * 8).toFixed(1) + "px," + (-my * 6 - local * 10).toFixed(1) + "px,0) scale(1.06)";
-    }
-    ref.photo.style.transform = "translate3d(" + (-mx * 11).toFixed(1) + "px," + (-my * 8).toFixed(1) + "px,0) scale(" + pushPhoto.toFixed(4) + ")";
-
-    if (ref.fg){
-      var fgScale = 1.0 + local * 0.035;
-      ref.fg.style.transform = "translate3d(" + (mx * 14).toFixed(1) + "px," + (my * 10).toFixed(1) + "px,0) scale(" + fgScale.toFixed(4) + ")";
-    }
-    if (!isMob && ref.beam){
-      ref.beam.style.transform = "translateX(" + (-68 + local * 136).toFixed(1) + "%)";
-    }
-
-    /* Optical background softening during Act 2 reading plateau (desktop GPU blur, restored to 0 in Act 3) */
-    var baseBlur = (!isMob && dimLevel > 0.01) ? (dimLevel * 4.2) : 0;
-
-    /* Centered resume card & line-by-line staggered scroll reveal */
-    var cardAlphaIn = easeOut(clamp01((local - 0.23) / 0.10));
-    var cardAlphaOut = isLast ? 1 : (1 - easeInOut(clamp01((local - 0.64) / 0.10)));
-    var cardAlpha = Math.min(cardAlphaIn, cardAlphaOut);
-    var cardLift = (1 - cardAlphaIn) * 22 - (1 - cardAlphaOut) * 16;
-
-    ref.card.style.opacity = cardAlpha.toFixed(3);
-    ref.card.style.transform = "translate3d(0," + cardLift.toFixed(1) + "px,0)";
-    ref.card.classList.toggle("is-interactive", cardAlpha > 0.45);
-
-    var lines = ref.lines;
-    var nLines = lines.length;
-    for (var l = 0; l < nLines; l++){
-      var staggerDelay = nLines > 1 ? (l / (nLines - 1)) * 0.10 : 0;
-      var lIn = easeOut(clamp01((local - (0.24 + staggerDelay)) / 0.085));
-      var lOut = isLast ? 1 : (1 - easeInOut(clamp01((local - (0.63 + staggerDelay * 0.35)) / 0.085)));
-      var lOp = Math.min(lIn, lOut);
-      var lY = (1 - lIn) * 16 - (1 - lOut) * 10;
-      lines[l].style.opacity = lOp.toFixed(3);
-      lines[l].style.transform = "translate3d(0," + lY.toFixed(1) + "px,0)";
-    }
-
-    return baseBlur;
-  }
-
-  /* =======================================================================
-     12 DISTINCT MULTI-DIRECTIONAL SEAMLESS SPATIAL TRANSITIONS (0..11)
-     Guaranteed C1 continuous at t=0 and t=1 -> ZERO hard cuts!
-     ======================================================================= */
-  function applyTransitionPair(transIdx, curRef, nxtRef, rawT, isMob, curBaseBlur){
-    var t = clamp01(rawT);
-    var e = easeInOut(t);
-
-    /* Ensure baseline defaults before applying transition-specific transforms */
-    curRef.el.style.zIndex = "12";
-    nxtRef.el.style.zIndex = "11";
-    curRef.el.style.clipPath = "none";
-    nxtRef.el.style.clipPath = "none";
-    curRef.bp.style.opacity = "0";
-    nxtRef.bp.style.opacity = "0";
-    curRef.bp.style.transform = "none";
-    nxtRef.bp.style.transform = "none";
-    curRef.mid.style.opacity = "1";
-    nxtRef.mid.style.opacity = "1";
-
-    var curX = 0, curY = 0, curS = 1, curOp = 1, curBlur = curBaseBlur;
-    var nxtX = 0, nxtY = 0, nxtS = 1, nxtOp = 1, nxtBlur = 0;
-
-    switch (transIdx){
-      case 0:
-        /* 01 -> 02: UPWARD FLY-THROUGH OVERHEAD CEILING SKYLIGHT (鏡頭往上穿過天際／天花板開口) */
-        curY = e * 56;
-        curS = 1 + e * 0.22;
-        curOp = 1 - clamp01((e - 0.52) / 0.48);
-        nxtY = (1 - e) * -44;
-        nxtS = 1.12 - e * 0.12;
-        nxtOp = clamp01(e * 1.45);
-        if (!isMob && fgSkylight){
-          fgSkylight.classList.add("active");
-          var skScale = 0.92 + e * e * 4.4;
-          var skOp = Math.sin(Math.PI * clamp01(t * 1.08)) * 0.95;
-          fgSkylight.style.opacity = skOp.toFixed(3);
-          fgSkylight.style.transform = "translate3d(0," + (e * 18).toFixed(1) + "%,0) scale(" + skScale.toFixed(3) + ")";
-        }
-        break;
-
-      case 1:
-        /* 02 -> 03: PULL-BACK INTO GOLD ARCHITECTURAL BLUEPRINT WIREFRAME -> MORPH (場景拉遠變藍圖線稿再轉下一幕) */
-        var bpIn = easeInOut(clamp01(t / 0.44));
-        var xfade = easeInOut(clamp01((t - 0.32) / 0.36));
-        var bpResolve = easeInOut(clamp01((t - 0.58) / 0.42));
-
-        curS = 1 - bpIn * 0.16;
-        curOp = 1 - xfade;
-        curRef.mid.style.opacity = (1 - bpIn * 0.88).toFixed(3);
-        curRef.bp.style.opacity = (bpIn * (1 - xfade)).toFixed(3);
-
-        nxtRef.el.style.zIndex = "13";
-        nxtS = 0.84 + easeOut(clamp01((t - 0.30) / 0.70)) * 0.16;
-        nxtOp = xfade;
-        nxtRef.mid.style.opacity = bpResolve.toFixed(3);
-        nxtRef.bp.style.opacity = (xfade * (1 - bpResolve)).toFixed(3);
-        break;
-
-      case 2:
-        /* 03 -> 04: DOWNWARD PLUNGE INTO FLOOR ATRIUM SHAFT (往下鑽進地板天井到下一幕) */
-        curY = -e * 56;
-        curS = 1 + e * 0.24;
-        curOp = 1 - clamp01((e - 0.50) / 0.50);
-        nxtY = (1 - e) * 44;
-        nxtS = 0.90 + e * 0.10;
-        nxtOp = clamp01(e * 1.45);
-        if (!isMob && fgAtrium){
-          fgAtrium.classList.add("active");
-          var atScale = 0.94 + e * e * 4.5;
-          var atOp = Math.sin(Math.PI * clamp01(t * 1.06)) * 0.92;
-          fgAtrium.style.opacity = atOp.toFixed(3);
-          fgAtrium.style.transform = "translate3d(0," + (-e * 16).toFixed(1) + "%,0) scale(" + atScale.toFixed(3) + ")";
-        }
-        break;
-
-      case 3:
-        /* 04 -> 05: PEAR-STYLE HOLLOW ARCHWAY CUTOUT Z-AXIS ZOOM (前景挖空拱門洞口 scale 放大穿越) */
-        curS = 1 + e * e * 0.55;
-        curOp = 1 - clamp01((e - 0.45) / 0.55);
-        nxtS = 0.88 + e * 0.12;
-        nxtOp = clamp01(e * 1.5);
-        if (!isMob && fgPortal){
-          fgPortal.classList.add("active");
-          var pScale = 0.96 + e * e * 4.6;
-          var pOp = t < 0.18 ? (t / 0.18) : (1 - clamp01((t - 0.72) / 0.28));
-          fgPortal.style.opacity = (pOp * 0.96).toFixed(3);
-          fgPortal.style.transform = "scale(" + pScale.toFixed(3) + ")";
-        }
-        break;
-
-      case 4:
-        /* 05 -> 06: DIAGONAL CANOPY EDGE POLYGON WIPE + STEPPED GLIDE (沿月台斜樑邊緣遮罩推進踏上門檻) */
-        curX = -e * 16;
-        curY = e * 9;
-        curS = 1 + e * 0.08;
-        nxtRef.el.style.zIndex = "13";
-        nxtX = (1 - e) * 14;
-        nxtY = (1 - e) * -8;
-        nxtS = 1.07 - e * 0.07;
-        var sweep = -35 + e * 170;
-        var p1 = Math.max(-20, Math.min(120, sweep));
-        var p2 = Math.max(-20, Math.min(120, sweep - 26));
-        nxtRef.el.style.clipPath = e >= 0.995 ? "none" :
-          "polygon(" + (100 - p1).toFixed(1) + "% 0%, 100% 0%, 100% 100%, " + (100 - p2).toFixed(1) + "% 100%)";
-        break;
-
-      case 5:
-        /* 06 -> 07: PHYSICAL VERTICAL PILLAR OBJECT-EDGE WIPE (前景木銅立柱橫越畫面邊緣擦除) */
-        var colPos = 108 - e * 116; /* 108% -> -8% across viewport */
-        curX = -e * 12;
-        nxtRef.el.style.zIndex = "13";
-        nxtX = (1 - e) * 10;
-        var clipLeft = clamp01(colPos / 100) * 100;
-        nxtRef.el.style.clipPath = e >= 0.992 ? "none" : ("inset(0% 0% 0% " + clipLeft.toFixed(2) + "%)");
-        if (!isMob && fgPillar){
-          fgPillar.classList.add("active");
-          var pilX = (colPos - 50);
-          var pilOp = t < 0.08 ? (t / 0.08) : (1 - clamp01((t - 0.90) / 0.10));
-          fgPillar.style.opacity = pilOp.toFixed(3);
-          fgPillar.style.transform = "translate3d(" + pilX.toFixed(2) + "%,0,0)";
-        }
-        break;
-
-      case 6:
-        /* 07 -> 08: LATERAL ARCHITECTURAL WALL GLIDE RIGHT (連續橫向滑過牆面進入機場視野) */
-        curX = -e * 102;
-        curS = 1 - Math.sin(Math.PI * e) * 0.05;
-        nxtRef.el.style.zIndex = "13";
-        nxtX = (1 - e) * 102;
-        nxtS = 1 - Math.sin(Math.PI * e) * 0.05;
-        break;
-
-      case 7:
-        /* 08 -> 09: WINDOW GLASS REFLECTION REFRACTION SWEEP (穿過窗戶玻璃反射光帶折射進下一幕) */
-        curS = 1 + e * 0.10;
-        curBlur = curBaseBlur + (!isMob ? Math.sin(Math.PI * e) * 5 : 0);
-        nxtRef.el.style.zIndex = "13";
-        nxtS = 1.09 - e * 0.09;
-        var band = e * 145;
-        var a1 = Math.max(0, 100 - band);
-        var a2 = Math.max(0, 122 - band);
-        nxtRef.el.style.clipPath = e >= 0.995 ? "none" :
-          "polygon(0% " + a1.toFixed(1) + "%, " + (100 - a1 * 0.7).toFixed(1) + "% 0%, 100% 0%, 100% 100%, 0% 100%)";
-        if (fxRefraction){
-          fxRefraction.style.opacity = (Math.sin(Math.PI * t) * 0.95).toFixed(3);
-          fxRefraction.style.transform = "translate3d(" + (55 - e * 110).toFixed(1) + "%," + (35 - e * 70).toFixed(1) + "%,0)";
-        }
-        break;
-
-      case 8:
-        /* 09 -> 10: DEPTH-OF-FIELD RACK FOCUS + WARM GOLD EXPOSURE BLOOM (景深對焦轉移＋暖金光暈上升) */
-        curY = e * 18;
-        curS = 1 + e * 0.14;
-        curOp = 1 - e;
-        if (!isMob) curBlur = curBaseBlur + e * 12;
-        nxtRef.el.style.zIndex = "13";
-        nxtY = (1 - e) * -16;
-        nxtS = 1.10 - e * 0.10;
-        nxtOp = e;
-        if (!isMob) nxtBlur = (1 - e) * 11;
-        if (fxBloom){
-          fxBloom.style.opacity = (Math.sin(Math.PI * t) * 0.85).toFixed(3);
-        }
-        break;
-
-      case 9:
-        /* 10 -> 11: ANGLED GOLDEN-HOUR SUNBEAM SHUTTER EXPANSION (斜向夕陽光束百葉遮罩展開) */
-        curX = -e * 10;
-        curY = -e * 8;
-        nxtRef.el.style.zIndex = "13";
-        nxtS = 1.08 - e * 0.08;
-        var w = e * 82;
-        nxtRef.el.style.clipPath = e >= 0.995 ? "none" :
-          "polygon(" + (38 - w).toFixed(1) + "% 0%, " + (46 + w).toFixed(1) + "% 0%, " + (62 + w).toFixed(1) + "% 100%, " + (54 - w).toFixed(1) + "% 100%)";
-        if (fxBloom){
-          fxBloom.style.opacity = (Math.sin(Math.PI * t) * 0.45).toFixed(3);
-        }
-        break;
-
-      case 10:
-        /* 11 -> 12: BLUEPRINT WIREFRAME PULL-BACK + LATERAL WALL GLIDE LEFT (拉遠轉建築線稿＋向左滑入圖書空間) */
-        var bpA = easeInOut(clamp01(t / 0.42));
-        var bpB = easeInOut(clamp01((t - 0.56) / 0.44));
-        curX = e * 96;
-        curS = 1 - Math.sin(Math.PI * e) * 0.13;
-        curRef.mid.style.opacity = (1 - bpA * 0.82).toFixed(3);
-        curRef.bp.style.opacity = (bpA * (1 - clamp01((t - 0.65) / 0.35))).toFixed(3);
-
-        nxtRef.el.style.zIndex = "13";
-        nxtX = -(1 - e) * 96;
-        nxtS = 1 - Math.sin(Math.PI * e) * 0.13;
-        nxtRef.mid.style.opacity = bpB.toFixed(3);
-        nxtRef.bp.style.opacity = ((1 - bpB) * clamp01(t * 2.2)).toFixed(3);
-        break;
-
-      case 11:
-      default:
-        /* 12 -> 13: HOLLOW OBSERVATION WINDOW APERTURE EXPANSION TO OCEAN HORIZON (觀景窗框推開展開至海平線) */
-        curS = 1 + e * 0.32;
-        curOp = 1 - clamp01((e - 0.40) / 0.60);
-        nxtRef.el.style.zIndex = "13";
-        nxtS = 1.10 - e * 0.10;
-        var iy = (1 - e) * 40;
-        var ix = (1 - e) * 14;
-        var rad = (1 - e) * 18;
-        nxtRef.el.style.clipPath = e >= 0.995 ? "none" :
-          ("inset(" + iy.toFixed(2) + "% " + ix.toFixed(2) + "% " + iy.toFixed(2) + "% " + ix.toFixed(2) + "% round " + rad.toFixed(1) + "px)");
-        if (!isMob && fgMullion){
-          fgMullion.classList.add("active");
-          var mScale = 0.96 + e * e * 4.4;
-          var mOp = t < 0.15 ? (t / 0.15) : (1 - clamp01((t - 0.68) / 0.32));
-          fgMullion.style.opacity = (mOp * 0.94).toFixed(3);
-          fgMullion.style.transform = "scale(" + mScale.toFixed(3) + ")";
-        }
-        break;
-    }
-
-    curRef.el.style.opacity = curOp.toFixed(3);
-    curRef.rig.style.transform = "translate3d(" + curX.toFixed(2) + "%," + curY.toFixed(2) + "%,0) scale(" + curS.toFixed(4) + ")";
-    curRef.rig.style.filter = curBlur > 0.08 ? ("blur(" + curBlur.toFixed(2) + "px)") : "none";
-
-    nxtRef.el.style.opacity = nxtOp.toFixed(3);
-    nxtRef.rig.style.transform = "translate3d(" + nxtX.toFixed(2) + "%," + nxtY.toFixed(2) + "%,0) scale(" + nxtS.toFixed(4) + ")";
-    nxtRef.rig.style.filter = nxtBlur > 0.08 ? ("blur(" + nxtBlur.toFixed(2) + "px)") : "none";
-  }
-
+  /* Mouse (desktop) & passive Gyroscope (mobile) 3D rotation target */
+  var lookX = 0, lookY = 0, targetLX = 0, targetLY = 0;
   var lastProgress = 0;
+  var requestGLRender = function(){};
 
+  if (!reduced){
+    window.addEventListener("pointermove", function(e){
+      if (mobileMQ.matches) return;
+      targetLX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      targetLY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      wakeLookLoop();
+    }, { passive: true });
+
+    window.addEventListener("deviceorientation", function(e){
+      if (!mobileMQ.matches || e.gamma === null || e.beta === null) return;
+      targetLX = Math.max(-1, Math.min(1, e.gamma / 28));
+      targetLY = Math.max(-1, Math.min(1, (e.beta - 42) / 28));
+      wakeLookLoop();
+    }, { passive: true });
+  }
+
+  var lookRaf = null;
+  function tickLook(){
+    var dx = targetLX - lookX;
+    var dy = targetLY - lookY;
+    if (Math.abs(dx) < 0.0018 && Math.abs(dy) < 0.0018){
+      lookX = targetLX; lookY = targetLY;
+      lookRaf = null;
+      requestGLRender();
+      return;
+    }
+    lookX += dx * 0.11;
+    lookY += dy * 0.11;
+    requestGLRender();
+    lookRaf = requestAnimationFrame(tickLook);
+  }
+  function wakeLookLoop(){
+    if (!lookRaf && !reduced && !stageFixed.classList.contains("hidden")){
+      lookRaf = requestAnimationFrame(tickLook);
+    }
+  }
+
+  /* =========================================================================
+     THREE.JS 2.5D DEPTH-DISPLACED SHADER + PORTAL RUSH ENGINE
+     ========================================================================= */
+  var glState = {
+    ready: false,
+    activeIdx: 0,
+    local: 0,
+    inTrans: false,
+    transT: 0,
+    dimLevel: 0
+  };
+
+  function updateFallbackImage(idx){
+    if (!fallbackBg) return;
+    var slug = sceneRefs[idx].slug;
+    var want = "assets/train/" + slug + (mobileMQ.matches ? "-mobile.webp" : ".webp");
+    if (fallbackBg.getAttribute("src") !== want) fallbackBg.setAttribute("src", want);
+  }
+
+  function initThreeEngine(){
+    if (reduced || typeof window.THREE === "undefined"){
+      document.documentElement.classList.add("no-webgl");
+      return;
+    }
+    var THREE = window.THREE;
+    var canvas = document.getElementById("webglStage");
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        antialias: !mobileMQ.matches,
+        alpha: false,
+        powerPreference: "high-performance"
+      });
+    } catch (err) {
+      document.documentElement.classList.add("no-webgl");
+      return;
+    }
+
+    renderer.setClearColor(0x04060a, 1);
+    var scene3D = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.05, 20);
+    var baseCamZ = 2.15;
+    camera.position.set(0, 0, baseCamZ);
+
+    var IMG_ASPECT = 16 / 9;
+    var segX = mobileMQ.matches ? 64 : 144;
+    var segY = mobileMQ.matches ? 36 : 81;
+    /* Oversized plane so 3D rotation & depth displacement never reveal outer borders */
+    var planeH = 2 * Math.tan((45 * Math.PI / 180) / 2) * baseCamZ * 1.16;
+    var planeW = planeH * IMG_ASPECT;
+    var sharedGeo = new THREE.PlaneGeometry(planeW, planeH, segX, segY);
+
+    var VERT = [
+      "uniform sampler2D tDepth;",
+      "uniform vec2 uCoverScale;",
+      "uniform vec2 uCoverCenter;",
+      "uniform float uDepthAmp;",
+      "varying vec2 vUv;",
+      "varying vec2 vSampleUv;",
+      "varying float vEdgePin;",
+      "void main(){",
+      "  vUv = uv;",
+      "  vec2 cUv = (uv - 0.5) * uCoverScale + uCoverCenter;",
+      "  vSampleUv = clamp(cUv, 0.002, 0.998);",
+      "  float d = texture2D(tDepth, vSampleUv).r;",
+      "  float ex = smoothstep(0.0, 0.11, uv.x) * smoothstep(1.0, 0.89, uv.x);",
+      "  float ey = smoothstep(0.0, 0.11, uv.y) * smoothstep(1.0, 0.89, uv.y);",
+      "  vEdgePin = ex * ey;",
+      "  vec3 pos = position;",
+      "  pos.z += (d - 0.34) * uDepthAmp * vEdgePin;",
+      "  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);",
+      "}"
+    ].join("\n");
+
+    var FRAG = [
+      "precision highp float;",
+      "uniform sampler2D tMap;",
+      "uniform sampler2D tDepth;",
+      "uniform vec2 uLook;",
+      "uniform vec2 uPortalUV;",
+      "uniform vec2 uPortalShape;",
+      "uniform float uPortalAngle;",
+      "uniform float uPortalGlow;",
+      "uniform float uHoleRadius;",
+      "uniform float uRush;",
+      "uniform float uDim;",
+      "uniform float uOpacity;",
+      "varying vec2 vUv;",
+      "varying vec2 vSampleUv;",
+      "varying float vEdgePin;",
+      "vec2 rot2(vec2 p, float a){",
+      "  float c = cos(a), s = sin(a);",
+      "  return vec2(c * p.x - s * p.y, s * p.x + c * p.y);",
+      "}",
+      "void main(){",
+      "  float d = texture2D(tDepth, vSampleUv).r;",
+      "  /* Fine 2.5D sub-pixel parallax + radial portal rush velocity pull */",
+      "  vec2 pUv = vSampleUv - uLook * (d - 0.42) * 0.022 * vEdgePin;",
+      "  vec2 toPortal = pUv - uPortalUV;",
+      "  vec2 aspectDelta = vec2(toPortal.x * 1.777, toPortal.y);",
+      "  float radialDist = length(aspectDelta);",
+      "  pUv -= toPortal * uRush * 0.14 * smoothstep(0.0, 0.75, radialDist);",
+      "  pUv = clamp(pUv, 0.002, 0.998);",
+      "  vec3 col = texture2D(tMap, pUv).rgb;",
+      "  /* Smooth GPU optical defocus during Act II reading plateau or peak rush periphery */",
+      "  float blurAmt = uDim * 0.0042 + uRush * smoothstep(0.12, 0.85, radialDist) * 0.0055;",
+      "  if (blurAmt > 0.0004){",
+      "    vec3 b1 = texture2D(tMap, clamp(pUv + vec2(blurAmt, blurAmt * 0.7), 0.002, 0.998)).rgb;",
+      "    vec3 b2 = texture2D(tMap, clamp(pUv + vec2(-blurAmt, blurAmt * 0.7), 0.002, 0.998)).rgb;",
+      "    vec3 b3 = texture2D(tMap, clamp(pUv + vec2(blurAmt, -blurAmt * 0.7), 0.002, 0.998)).rgb;",
+      "    vec3 b4 = texture2D(tMap, clamp(pUv + vec2(-blurAmt, -blurAmt * 0.7), 0.002, 0.998)).rgb;",
+      "    col = (col * 1.4 + b1 + b2 + b3 + b4) / 5.4;",
+      "  }",
+      "  /* Depth-normal estimation for dramatic architectural rim lighting (邊緣光) */",
+      "  float eps = 0.0032;",
+      "  float dx = texture2D(tDepth, clamp(pUv + vec2(eps, 0.0), 0.002, 0.998)).r - d;",
+      "  float dy = texture2D(tDepth, clamp(pUv + vec2(0.0, eps), 0.002, 0.998)).r - d;",
+      "  float rimEdge = clamp(length(vec2(dx, dy)) * 13.5, 0.0, 1.0);",
+      "  vec2 lightDir = normalize(uPortalUV - pUv + uLook * 0.25 + vec2(0.0001));",
+      "  float dirRim = clamp(dot(normalize(vec2(dx, dy) + vec2(0.0001)), lightDir) * 0.5 + 0.5, 0.0, 1.0);",
+      "  vec3 goldRim = vec3(0.92, 0.75, 0.44) * rimEdge * (0.28 + 0.55 * dirRim);",
+      "  vec3 coolRim = vec3(0.36, 0.54, 0.86) * rimEdge * (1.0 - dirRim) * 0.24;",
+      "  /* Dramatic dark-stage sculpting (暗場 + 局部發光) */",
+      "  vec2 mouseSpot = vec2(0.5 + uLook.x * 0.24, 0.5 - uLook.y * 0.20);",
+      "  float dMouse = length(vec2((pUv.x - mouseSpot.x) * 1.5, pUv.y - mouseSpot.y));",
+      "  float spotLight = smoothstep(1.15, 0.10, dMouse);",
+      "  float portalSpot = smoothstep(0.88, 0.04, radialDist);",
+      "  float stageExposure = mix(0.62, 1.08, max(spotLight * 0.78, portalSpot * 0.95));",
+      "  col = col * stageExposure + goldRim + coolRim;",
+      "  /* Localized glowing portal aperture & burn-through tunnel */",
+      "  vec2 shaped = rot2(aspectDelta, uPortalAngle) / uPortalShape;",
+      "  float pDist = length(shaped);",
+      "  float ambientBeacon = exp(-pDist * 5.2) * uPortalGlow;",
+      "  col += vec3(0.96, 0.79, 0.46) * ambientBeacon * 0.42;",
+      "  float alpha = uOpacity;",
+      "  if (uHoleRadius > 0.001){",
+      "    float soft = 0.055 + uHoleRadius * 0.14;",
+      "    float holeMask = smoothstep(uHoleRadius - soft, uHoleRadius + soft * 0.45, pDist);",
+      "    float energyRing = exp(-abs(pDist - uHoleRadius) * (16.0 / (0.35 + uHoleRadius))) * smoothstep(0.0, 0.08, uHoleRadius);",
+      "    col += vec3(1.0, 0.84, 0.52) * energyRing * 1.15;",
+      "    alpha *= holeMask;",
+      "  }",
+      "  /* Act II smooth background darken */",
+      "  col *= mix(1.0, 0.46, uDim);",
+      "  gl_FragColor = vec4(col, alpha);",
+      "}"
+    ].join("\n");
+
+    /* 1x1 dark placeholder texture before lazy load finishes */
+    var blankData = new Uint8Array([10, 14, 22, 255]);
+    var blankTex = new THREE.DataTexture(blankData, 1, 1, THREE.RGBAFormat);
+    blankTex.needsUpdate = true;
+    var flatDepthData = new Uint8Array([110, 110, 110, 255]);
+    var flatDepthTex = new THREE.DataTexture(flatDepthData, 1, 1, THREE.RGBAFormat);
+    flatDepthTex.needsUpdate = true;
+
+    function makeMat(transparent){
+      return new THREE.ShaderMaterial({
+        vertexShader: VERT,
+        fragmentShader: FRAG,
+        transparent: transparent,
+        depthWrite: !transparent,
+        depthTest: false,
+        uniforms: {
+          tMap: { value: blankTex },
+          tDepth: { value: flatDepthTex },
+          uCoverScale: { value: new THREE.Vector2(1, 1) },
+          uCoverCenter: { value: new THREE.Vector2(0.5, 0.5) },
+          uDepthAmp: { value: 0.58 },
+          uLook: { value: new THREE.Vector2(0, 0) },
+          uPortalUV: { value: new THREE.Vector2(0.5, 0.5) },
+          uPortalShape: { value: new THREE.Vector2(1, 1) },
+          uPortalAngle: { value: 0 },
+          uPortalGlow: { value: 0.35 },
+          uHoleRadius: { value: 0 },
+          uRush: { value: 0 },
+          uDim: { value: 0 },
+          uOpacity: { value: 1 }
+        }
+      });
+    }
+
+    /* meshNext renders first (behind portal at renderOrder 1); meshCurr renders on top (renderOrder 2 with burning portal aperture) */
+    var matNext = makeMat(false);
+    var matCurr = makeMat(true);
+    var meshNext = new THREE.Mesh(sharedGeo, matNext);
+    var meshCurr = new THREE.Mesh(sharedGeo, matCurr);
+    meshNext.renderOrder = 1;
+    meshCurr.renderOrder = 2;
+    meshNext.visible = false;
+    scene3D.add(meshNext);
+    scene3D.add(meshCurr);
+
+    /* Texture & Depth Map Cache with smart lookahead preloading */
+    var loader = new THREE.TextureLoader();
+    var texCache = {};
+    var depthCache = {};
+    var loadedTier = {};
+
+    function loadSceneTextures(idx){
+      if (idx < 0 || idx >= totalScenes) return;
+      var isMob = mobileMQ.matches;
+      var tier = isMob ? "m" : "d";
+      var slug = sceneRefs[idx].slug;
+
+      if (loadedTier[idx] !== tier){
+        loadedTier[idx] = tier;
+        var imgUrl = "assets/train/" + slug + (isMob ? "-mobile.webp" : ".webp");
+        loader.load(imgUrl, function(tex){
+          tex.minFilter = THREE.LinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.generateMipmaps = false;
+          texCache[idx] = tex;
+          requestGLRender();
+        });
+      }
+      if (!depthCache[idx]){
+        depthCache[idx] = flatDepthTex;
+        loader.load("assets/train/" + slug + "-depth.webp", function(dtex){
+          dtex.minFilter = THREE.LinearFilter;
+          dtex.magFilter = THREE.LinearFilter;
+          dtex.generateMipmaps = false;
+          depthCache[idx] = dtex;
+          requestGLRender();
+        });
+      }
+    }
+
+    var coverScaleX = 1, coverScaleY = 1;
+    function updateSize(){
+      var w = Math.max(1, window.innerWidth);
+      var h = Math.max(1, window.innerHeight);
+      var dpr = Math.min(window.devicePixelRatio || 1, mobileMQ.matches ? 1.5 : 2);
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(w, h, false);
+      var viewAspect = w / h;
+      camera.aspect = viewAspect;
+      camera.updateProjectionMatrix();
+
+      /* Compute aspect-ratio cover scale so 16:9 scenes NEVER stretch on any screen */
+      if (viewAspect > IMG_ASPECT){
+        coverScaleX = 1.0;
+        coverScaleY = IMG_ASPECT / viewAspect;
+      } else {
+        coverScaleX = viewAspect / IMG_ASPECT;
+        coverScaleY = 1.0;
+      }
+      /* Ensure 3D plane completely covers viewport frustum at baseCamZ */
+      var frustumH = 2 * Math.tan((camera.fov * Math.PI / 180) / 2) * baseCamZ;
+      var frustumW = frustumH * viewAspect;
+      var sx = Math.max(1, (frustumW / planeW) * 1.14);
+      var sy = Math.max(1, (frustumH / planeH) * 1.14);
+      var s = Math.max(sx, sy);
+      meshCurr.scale.set(s, s, 1);
+      meshNext.scale.set(s, s, 1);
+      requestGLRender();
+    }
+
+    var renderQueued = false;
+    function renderFrame(){
+      renderQueued = false;
+      if (stageFixed.classList.contains("hidden")) return;
+
+      var idx = glState.activeIdx;
+      var local = glState.local;
+      var inTrans = glState.inTrans;
+      var t = glState.transT;
+      var isMob = mobileMQ.matches;
+
+      var pCfg = PORTALS[idx] || PORTALS[0];
+      matCurr.uniforms.tMap.value = texCache[idx] || blankTex;
+      matCurr.uniforms.tDepth.value = depthCache[idx] || flatDepthTex;
+      matCurr.uniforms.uCoverScale.value.set(coverScaleX, coverScaleY);
+      matCurr.uniforms.uDepthAmp.value = isMob ? 0.42 : 0.62;
+      matCurr.uniforms.uLook.value.set(lookX, lookY);
+      matCurr.uniforms.uDim.value = glState.dimLevel;
+      matCurr.uniforms.uPortalShape.value.set(pCfg.shape[0], pCfg.shape[1]);
+      matCurr.uniforms.uPortalAngle.value = pCfg.angle;
+
+      /* On narrow mobile portrait, gently pan cover center toward off-center portals during Act III rush so the portal centers cleanly in frame! */
+      var rushEase = inTrans ? Math.pow(t, 2.35) : 0;
+      var panToPortal = (isMob && inTrans) ? easeInOut(clamp01(t * 1.35)) * 0.85 : 0;
+      var cx = 0.5 + (pCfg.uv[0] - 0.5) * panToPortal;
+      var cy = 0.5 + (pCfg.uv[1] - 0.5) * panToPortal * 0.5;
+      matCurr.uniforms.uCoverCenter.value.set(cx, cy);
+      matCurr.uniforms.uPortalUV.value.set(pCfg.uv[0], pCfg.uv[1]);
+
+      /* Base 3D mouse/gyro rotation & steady forward scroll drift */
+      var rotY = lookX * (isMob ? 0.06 : 0.095);
+      var rotX = -lookY * (isMob ? 0.045 : 0.068);
+      var steadyPush = local * 0.24;
+
+      if (!inTrans){
+        meshNext.visible = false;
+        meshCurr.position.set(0, 0, 0);
+        meshCurr.rotation.set(rotX, rotY, 0);
+        matCurr.uniforms.uPortalGlow.value = 0.30 + 0.25 * Math.sin(local * Math.PI);
+        matCurr.uniforms.uHoleRadius.value = 0.0;
+        matCurr.uniforms.uRush.value = 0.0;
+        matCurr.uniforms.uOpacity.value = 1.0;
+
+        camera.position.set(lookX * 0.11, -lookY * 0.08, baseCamZ - steadyPush);
+        camera.rotation.set(-lookY * 0.02, -lookX * 0.025, 0);
+      } else {
+        /* =================================================================
+           ACT III: PORTAL RUSH ("傳送門衝刺" — accelerating into portal opening!)
+           ================================================================= */
+        var nxtIdx = Math.min(totalScenes - 1, idx + 1);
+        var nxtCfg = PORTALS[nxtIdx] || PORTALS[0];
+        loadSceneTextures(nxtIdx);
+
+        meshNext.visible = true;
+        matNext.uniforms.tMap.value = texCache[nxtIdx] || blankTex;
+        matNext.uniforms.tDepth.value = depthCache[nxtIdx] || flatDepthTex;
+        matNext.uniforms.uCoverScale.value.set(coverScaleX, coverScaleY);
+        matNext.uniforms.uCoverCenter.value.set(0.5, 0.5);
+        matNext.uniforms.uDepthAmp.value = (isMob ? 0.42 : 0.62) * easeOut(t);
+        matNext.uniforms.uLook.value.set(lookX * t, lookY * t);
+        matNext.uniforms.uPortalUV.value.set(nxtCfg.uv[0], nxtCfg.uv[1]);
+        matNext.uniforms.uPortalShape.value.set(nxtCfg.shape[0], nxtCfg.shape[1]);
+        matNext.uniforms.uPortalAngle.value = nxtCfg.angle;
+        matNext.uniforms.uPortalGlow.value = 0.30 * t;
+        matNext.uniforms.uHoleRadius.value = 0.0;
+        matNext.uniforms.uRush.value = (1 - easeOut(t)) * 0.35;
+        matNext.uniforms.uDim.value = 0.0;
+        matNext.uniforms.uOpacity.value = 1.0;
+
+        /* Map portal UV back to 3D plane world coordinates so camera physically aims & dives INTO that exact portal! */
+        var effPx = (pCfg.uv[0] - cx) / Math.max(0.05, coverScaleX);
+        var effPy = (pCfg.uv[1] - cy) / Math.max(0.05, coverScaleY);
+        var worldPortalX = effPx * planeW * meshCurr.scale.x * 0.78;
+        var worldPortalY = effPy * planeH * meshCurr.scale.y * 0.78;
+
+        /* Accelerating dive curve: locks target -> rockets through portal -> settles cleanly at t=1 */
+        var dive = rushEase;
+        var settle = 1 - Math.pow(1 - clamp01((t - 0.55) / 0.45), 2.5);
+        var bell = Math.sin(Math.PI * t);
+
+        /* Current 3D room rushes past camera lens while portal burns open */
+        var camAimX = worldPortalX * dive * (1 - settle * 0.98) + lookX * 0.11 * (1 - bell * 0.7);
+        var camAimY = worldPortalY * dive * (1 - settle * 0.98) - lookY * 0.08 * (1 - bell * 0.7);
+        var camZ = baseCamZ - steadyPush * (1 - settle);
+
+        meshCurr.position.set(-worldPortalX * dive * 0.85, -worldPortalY * dive * 0.85, dive * 1.62);
+        meshCurr.rotation.set(rotX * (1 - dive), rotY * (1 - dive), -pCfg.roll * dive * 0.5);
+
+        /* Next 3D room emerges from deep behind the portal straight to (0, 0, 0) at t=1 (C1 seamless!) */
+        var emerge = easeOut(clamp01((t - 0.10) / 0.90));
+        meshNext.position.set(
+          worldPortalX * (1 - emerge) * 0.42,
+          worldPortalY * (1 - emerge) * 0.42,
+          -1.45 * (1 - emerge)
+        );
+        meshNext.rotation.set(rotX * emerge, rotY * emerge, pCfg.roll * (1 - emerge) * 0.6);
+
+        camera.position.set(camAimX * (1 - emerge), camAimY * (1 - emerge), camZ);
+        camera.rotation.set(
+          -lookY * 0.02 + (effPy * 0.16) * bell,
+          -lookX * 0.025 - (effPx * 0.18) * bell,
+          pCfg.roll * bell
+        );
+
+        /* Portal glow intensifies, then burns open from 0 -> full screen clear */
+        var holeT = clamp01((t - 0.18) / 0.76);
+        matCurr.uniforms.uPortalGlow.value = 0.45 + 1.85 * Math.sin(Math.PI * clamp01(t * 1.25));
+        matCurr.uniforms.uHoleRadius.value = Math.pow(holeT, 2.1) * 2.45;
+        matCurr.uniforms.uRush.value = bell;
+        matCurr.uniforms.uOpacity.value = 1 - clamp01((t - 0.78) / 0.22);
+      }
+
+      renderer.render(scene3D, camera);
+    }
+
+    requestGLRender = function(){
+      if (!renderQueued && !stageFixed.classList.contains("hidden")){
+        renderQueued = true;
+        requestAnimationFrame(renderFrame);
+      }
+    };
+
+    glState.preloadAround = function(idx){
+      loadSceneTextures(idx);
+      loadSceneTextures(idx + 1);
+      loadSceneTextures(idx + 2);
+      loadSceneTextures(idx - 1);
+    };
+
+    glState.ready = true;
+    updateSize();
+    window.addEventListener("resize", updateSize, { passive: true });
+    glState.preloadAround(0);
+    renderJourney(lastProgress);
+  }
+
+  /* =========================================================================
+     3-ACT CENTERED RESUME TIMELINE + SCROLL SYNCHRONIZATION
+     Act I  (0.00..0.24): Pure 3D depth scene showcase (0 text, full rim/glow)
+     Act II (0.24..0.72): Smooth darken + blur; centered HTML resume floats up line-by-line
+     Act III(0.72..1.00): Resume fades out -> accelerating 3D Portal Rush into next scene!
+     ========================================================================= */
   function renderJourney(progress){
     lastProgress = progress;
     var u = clamp01(progress) * totalScenes;
     if (u >= totalScenes) u = totalScenes - 0.0001;
     var active = Math.floor(u);
-    var local = u - active; /* 0..1 within active station */
+    var local = u - active;
 
     if (active !== currentIdx){
       currentIdx = active;
-      preloadAround(active);
+      updateFallbackImage(active);
+      if (glState.preloadAround) glState.preloadAround(active);
       railBtns.forEach(function(b, k){ b.classList.toggle("on", k === active); });
       if (stageIndexTag){
         var num = active + 1;
@@ -1426,15 +1394,17 @@
     }
     if (scrollCue) scrollCue.classList.toggle("hidden", progress > 0.018);
 
-    var isMob = mobileMQ.matches;
     var isLast = (active === totalScenes - 1);
-    var inTransition = (!isLast && local > 0.74);
+    var inTransition = (!isLast && local > 0.72);
+    var transT = inTransition ? clamp01((local - 0.72) / 0.28) : 0;
 
-    resetOverlays();
-
+    /* Hide inactive HTML HUDs */
     for (var i = 0; i < totalScenes; i++){
-      if (i !== active && !(inTransition && i === active + 1)){
-        resetSceneDOM(sceneRefs[i]);
+      var ref = sceneRefs[i];
+      if (i !== active){
+        ref.el.classList.remove("is-visible");
+        ref.card.style.opacity = "0";
+        ref.card.classList.remove("is-interactive");
       }
     }
 
@@ -1442,70 +1412,49 @@
     curRef.el.classList.add("is-visible");
 
     if (reduced){
-      /* Clean simple fade for prefers-reduced-motion */
-      curRef.el.style.zIndex = "12";
-      curRef.el.style.clipPath = "none";
-      curRef.dimmer.style.opacity = "0.62";
+      if (stageDimmer) stageDimmer.style.opacity = "0.74";
       curRef.card.style.opacity = "1";
+      curRef.card.style.transform = "none";
       curRef.card.classList.add("is-interactive");
-      curRef.lines.forEach(function(l){ l.style.opacity = "1"; });
-      if (inTransition){
-        var rt = (local - 0.74) / 0.26;
-        var nxtR = sceneRefs[active + 1];
-        nxtR.el.classList.add("is-visible");
-        nxtR.el.style.zIndex = "11";
-        curRef.el.style.opacity = (1 - rt).toFixed(3);
-        nxtR.el.style.opacity = rt.toFixed(3);
-        nxtR.dimmer.style.opacity = "0.62";
-        nxtR.card.style.opacity = rt.toFixed(3);
-      } else {
-        curRef.el.style.opacity = "1";
-      }
+      curRef.lines.forEach(function(l){ l.style.opacity = "1"; l.style.transform = "none"; });
       return;
     }
 
-    var curBaseBlur = applyInternalActState(curRef, local, isLast, isMob);
+    /* Act II reading plateau envelope */
+    var dimIn = clamp01((local - 0.22) / 0.10);
+    var dimOut = isLast ? 1 : (1 - clamp01((local - 0.62) / 0.10));
+    var dimLevel = easeInOut(Math.min(dimIn, dimOut));
+    if (stageDimmer) stageDimmer.style.opacity = dimLevel.toFixed(3);
 
-    if (!inTransition){
-      curRef.el.style.zIndex = "12";
-      curRef.el.style.opacity = "1";
-      curRef.el.style.clipPath = "none";
-      curRef.bp.style.opacity = "0";
-      curRef.mid.style.opacity = "1";
-      curRef.rig.style.transform = "translate3d(0,0,0) scale(1)";
-      curRef.rig.style.filter = curBaseBlur > 0.08 ? ("blur(" + curBaseBlur.toFixed(2) + "px)") : "none";
-    } else {
-      var nxtRef = sceneRefs[active + 1];
-      nxtRef.el.classList.add("is-visible");
-      /* Prepare next scene in its clean Act 1 opening state (card hidden, dimmer 0, full brightness) */
-      applyInternalActState(nxtRef, 0, active + 1 === totalScenes - 1, isMob);
-      var transT = (local - 0.74) / 0.26;
-      applyTransitionPair(active, curRef, nxtRef, transT, isMob, curBaseBlur);
+    var cardIn = easeOut(clamp01((local - 0.23) / 0.10));
+    var cardOut = isLast ? 1 : (1 - easeInOut(clamp01((local - 0.62) / 0.10)));
+    var cardOp = Math.min(cardIn, cardOut);
+    var cardY = (1 - cardIn) * 22 - (1 - cardOut) * 16;
+
+    curRef.card.style.opacity = cardOp.toFixed(3);
+    curRef.card.style.transform = "translate3d(0," + cardY.toFixed(1) + "px,0)";
+    curRef.card.classList.toggle("is-interactive", cardOp > 0.45);
+
+    var lines = curRef.lines;
+    var nLines = lines.length;
+    for (var l = 0; l < nLines; l++){
+      var delay = nLines > 1 ? (l / (nLines - 1)) * 0.095 : 0;
+      var lIn = easeOut(clamp01((local - (0.24 + delay)) / 0.085));
+      var lOut = isLast ? 1 : (1 - easeInOut(clamp01((local - (0.61 + delay * 0.35)) / 0.085)));
+      var lOp = Math.min(lIn, lOut);
+      var lY = (1 - lIn) * 16 - (1 - lOut) * 10;
+      lines[l].style.opacity = lOp.toFixed(3);
+      lines[l].style.transform = "translate3d(0," + lY.toFixed(1) + "px,0)";
     }
+
+    glState.activeIdx = active;
+    glState.local = local;
+    glState.inTrans = inTransition;
+    glState.transT = transT;
+    glState.dimLevel = dimLevel;
+    requestGLRender();
   }
 
-  /* Smooth mouse parallax interpolation only while mouse moves on desktop (zero idle drain) */
-  var parallaxRaf = null;
-  function tickMouseParallax(){
-    var dx = targetMX - mouseX;
-    var dy = targetMY - mouseY;
-    if (Math.abs(dx) < 0.002 && Math.abs(dy) < 0.002){
-      mouseX = targetMX; mouseY = targetMY;
-      parallaxRaf = null;
-      return;
-    }
-    mouseX += dx * 0.12;
-    mouseY += dy * 0.12;
-    if (!stageFixed.classList.contains("hidden")) renderJourney(lastProgress);
-    parallaxRaf = requestAnimationFrame(tickMouseParallax);
-  }
-  window.addEventListener("pointermove", function(){
-    if (!reduced && !mobileMQ.matches && !parallaxRaf && !stageFixed.classList.contains("hidden")){
-      parallaxRaf = requestAnimationFrame(tickMouseParallax);
-    }
-  }, { passive: true });
-
-  /* Global scroll synchronization + hides fixed stage cleanly inside #resume-view */
   var stActive = false;
   function syncScroll(){
     var vh = window.innerHeight;
@@ -1515,8 +1464,10 @@
 
     var jRect = journey.getBoundingClientRect();
     var inJourney = jRect.bottom > vh * 0.28;
+    var wasHidden = stageFixed.classList.contains("hidden");
     stageFixed.classList.toggle("hidden", !inJourney);
     journeyRail.classList.toggle("hidden", !inJourney);
+    if (wasHidden && inJourney) requestGLRender();
 
     if (!stActive){
       var trackScrollable = Math.max(1, journeyTrack.offsetHeight - vh);
@@ -1526,59 +1477,10 @@
   }
 
   window.addEventListener("scroll", syncScroll, { passive: true });
-  window.addEventListener("resize", function(){
-    preloadAround(Math.max(0, currentIdx));
-    syncScroll();
-  }, { passive: true });
+  window.addEventListener("resize", syncScroll, { passive: true });
   syncScroll();
 
-  /* Subtle floating champagne-gold dust particles (desktop only, pauses when hidden / in #resume-view) */
-  (function initParticles(){
-    var canvas = document.getElementById("fxParticles");
-    if (!canvas || reduced || mobileMQ.matches) return;
-    var ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    var pts = [];
-    function resize(){
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener("resize", resize, { passive: true });
-    for (var i = 0; i < 24; i++){
-      pts.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: 0.7 + Math.random() * 1.4,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: -0.10 - Math.random() * 0.20,
-        a: 0.16 + Math.random() * 0.36
-      });
-    }
-    var pRaf = null;
-    function draw(){
-      if (document.hidden || stageFixed.classList.contains("hidden")){ pRaf = null; return; }
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (var i = 0; i < pts.length; i++){
-        var p = pts[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
-        if (p.x < -10) p.x = canvas.width + 10;
-        if (p.x > canvas.width + 10) p.x = -10;
-        ctx.fillStyle = "rgba(200,169,110," + p.a + ")";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      pRaf = requestAnimationFrame(draw);
-    }
-    function wake(){ if (!pRaf && !document.hidden && !stageFixed.classList.contains("hidden")) pRaf = requestAnimationFrame(draw); }
-    window.addEventListener("scroll", wake, { passive: true });
-    document.addEventListener("visibilitychange", wake);
-    wake();
-  })();
-
-  /* Intro curtain controller (click/Esc to skip, once per session, failsafe) */
+  /* Intro curtain controller */
   var introCurtain = document.getElementById("introCurtain");
   var introFinished = !document.documentElement.classList.contains("js-intro");
   var introTl = null;
@@ -1598,8 +1500,10 @@
     setTimeout(function(){ if (!introFinished) finishIntro(true); }, 3200);
   }
 
-  /* GSAP ScrollTrigger scrub binding + Intro timeline */
+  /* Boot Three.js + GSAP ScrollTrigger scrub + Intro timeline */
   window.addEventListener("load", function(){
+    initThreeEngine();
+
     if (reduced || typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined"){
       finishIntro(true);
       return;
