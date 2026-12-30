@@ -8,6 +8,10 @@
 
 ## 2026-12-30
 
+### R13｜依使用者指示還原至 2026-12-29 晚間正式版（`fed44e4`）
+- 將 `index.html`（並同步 `個人履歷網站.html`）與 `.gitignore` 完整還原至 2026-12-29 晚間版本（commit `fed44e4`：WebGL 金屬流光 Hero、黑白開場幕布、橫向 Pin 學歷時間軸、3D Tilt／Glare 光澤卡片與雙語跑馬燈）。
+- 以 `git rm --cached` 將 `assets/train/*.webp` 自 Git 版本庫移除（不刪除本機 Google Drive 檔案），使遠端儲存庫恢復為乾淨的靜態網站結構，並以一般提交推送（無 force push）。
+
 ### R12｜Real-ESRGAN 2688×1512 超解析、真實 Depth Anything V2 深度圖、提亮背景、移除非原文描述與緊湊高速轉場
 - **AI 超解析畫質升級（`2688×1512` WebP 品質 87）**：
   - 使用官方 `Real-ESRGAN` Vulkan 神經網路模型將全部 13 張桌機版場景超解析放大至 **`2688×1512`**（行動版同步升級為 `1344×756` `-mobile.webp`），並做細節銳化與暗部／中間調亮度提升。

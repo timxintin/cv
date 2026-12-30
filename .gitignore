@@ -6,7 +6,5 @@ cloudflared*
 *.jpg
 *.jpeg
 *.webp
-!assets/train/
-!assets/train/*.webp
 .DS_Store
 Thumbs.db
