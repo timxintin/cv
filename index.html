@@ -45,8 +45,7 @@
     "addressCountry": "TW"
   },
   "alumniOf": [
-    { "@type": "CollegeOrUniversity", "name": "Chang Gung University" },
-    { "@type": "CollegeOrUniversity", "name": "Chang Gung University of Science and Technology" }
+    { "@type": "CollegeOrUniversity", "name": "Chang Gung University" }
   ],
   "knowsLanguage": ["zh-Hant", "en", "ja"],
   "knowsAbout": ["Business Administration", "Natural Products", "Nutrition", "HTML/CSS/JavaScript", "Python", "TypeScript", "FastAPI", "Supabase", "Cloudflare", "Render", "GitHub", "AI-Assisted Development"]
@@ -344,6 +343,7 @@
   .stage-cap .cap-no{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:.75;display:block}
   .stage-cap .cap-name{display:block;font-size:20px;font-weight:800;line-height:1.25;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .stage-cap .cap-sub{display:block;font-size:13px;opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+  .stage-cap .cap-sub:empty{display:none}
   .stage-dots{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;background:color-mix(in srgb,currentColor 10%,transparent)}
   .stage-dots button{width:28px;height:28px;border:0;background:transparent;display:grid;place-items:center;padding:0}
   .stage-dots button i{width:7px;height:7px;border-radius:99px;background:currentColor;opacity:.38;transition:all .4s var(--ease)}
@@ -656,7 +656,7 @@
           <strong class="edu-meter-title" id="eduActiveTitle">順天堂大學（日本）</strong>
         </div>
         <div class="edu-meter-dots" id="eduDots">
-          <span class="lit">2027</span><span>2024</span><span>2023</span><span>2019</span>
+          <span class="lit">2027</span><span>2024</span><span>2023</span>
         </div>
       </div>
       <div class="edu-h-viewport" id="eduViewport">
@@ -688,14 +688,6 @@
               <p data-zh="天然藥物碩士（中醫學系）· 預計畢業" data-en="Master of Natural Products · Expected">天然藥物碩士（中醫學系）· 預計畢業</p>
             </div>
             <span class="tag" data-zh="天然藥物" data-en="NATURAL PRODUCTS">天然藥物</span>
-          </article>
-          <article class="edu-card tilt-card" data-when="2019 – 2023" data-title-zh="長庚科技大學" data-title-en="Chang Gung University of Science and Technology">
-            <span class="when">2019 – 2023</span>
-            <div>
-              <h3 data-zh="長庚科技大學" data-en="Chang Gung University of Science and Technology">長庚科技大學</h3>
-              <p data-zh="營養學學士" data-en="Bachelor of Science in Nutrition">營養學學士</p>
-            </div>
-            <span class="tag">B.S.</span>
           </article>
         </div>
       </div>
@@ -1063,10 +1055,9 @@
         </article>
 
         <article class="job" id="job-leadership" data-scene="leadership" style="--c:#3730a3" data-bg="#eef0fb" data-dark="0"
-          data-cap-zh="熱舞社隊長" data-cap-en="Street Dance Club – Leader" data-sub-zh="長庚科技大學" data-sub-en="Chang Gung University of Science and Technology">
+          data-cap-zh="熱舞社隊長" data-cap-en="Street Dance Club – Leader" data-sub-zh="" data-sub-en="">
           <span class="job-date"><i></i>2019 – 2021</span>
           <h3 data-zh="熱舞社隊長" data-en="Street Dance Club – Leader">熱舞社隊長</h3>
-          <p class="job-org" data-zh="長庚科技大學" data-en="Chang Gung University of Science and Technology">長庚科技大學</p>
           <ul>
             <li data-zh="帶領團隊參與 5 場大型比賽及 11 場公開演出" data-en="Led the team to participate in 5 competitions and 11 performances">帶領團隊參與 5 場大型比賽及 11 場公開演出</li>
             <li data-zh="統籌訓練時間、編排舞蹈，並優化團隊的體能與表演水準" data-en="Organized training schedules, choreographed dances, and optimized the team’s conditioning and performance quality">統籌訓練時間、編排舞蹈，並優化團隊的體能與表演水準</li>
@@ -1086,11 +1077,11 @@
             </div>
             <div class="sub-entry">
               <div class="row"><h4 data-zh="圖書館櫃台及文書處理" data-en="Library Front Desk &amp; Administrative Assistant">圖書館櫃台及文書處理</h4><span class="when">2020 – 2022</span></div>
-              <p data-zh="長庚科技大學圖書館（3 年）" data-en="Chang Gung University of Science and Technology Library (3 years)">長庚科技大學圖書館（3 年）</p>
+              <p data-zh="大學圖書館（3 年）" data-en="University Library (3 years)">大學圖書館（3 年）</p>
             </div>
             <div class="sub-entry">
               <div class="row"><h4 data-zh="新生迎新領袖" data-en="Freshman Orientation Leader">新生迎新領袖</h4><span class="when">2020</span></div>
-              <p data-zh="長庚科技大學 · 接受活動主持、氣氛帶動及團隊激勵等專業培訓，協助籌辦與執行全校性的大型迎新活動。" data-en="Chang Gung University of Science and Technology · Trained in event facilitation and team motivation; assisted in campus-wide orientation events.">長庚科技大學 · 接受活動主持、氣氛帶動及團隊激勵等專業培訓，協助籌辦與執行全校性的大型迎新活動。</p>
+              <p data-zh="接受活動主持、氣氛帶動及團隊激勵等專業培訓，協助籌辦與執行全校性的大型迎新活動。" data-en="Trained in event facilitation and team motivation; assisted in campus-wide orientation events.">接受活動主持、氣氛帶動及團隊激勵等專業培訓，協助籌辦與執行全校性的大型迎新活動。</p>
             </div>
             <div class="sub-entry">
               <div class="row"><h4 data-zh="戴爾卡耐基溝通訓練課程" data-en="Dale Carnegie Communication Training Program">戴爾卡耐基溝通訓練課程</h4><span class="when">2020</span></div>
@@ -1179,7 +1170,6 @@
           <div class="cert-card tilt-card"><span data-zh="CPR 證照（台灣教育推廣協會）" data-en="CPR Certification (Taiwan Education Promotion Association)">CPR 證照（台灣教育推廣協會）</span><b>✓</b></div>
           <div class="cert-card tilt-card"><span data-zh="保健食品初級工程師證照" data-en="Health Supplement Engineer Certification">保健食品初級工程師證照</span><b>✓</b></div>
           <div class="cert-card tilt-card"><span data-zh="商業英檢證照（2 張）" data-en="Business English Certificates (×2)">商業英檢證照（2 張）</span><b>✓</b></div>
-          <div class="cert-card tilt-card"><span data-zh="飲料調製證照" data-en="Beverage Preparation Certificate">飲料調製證照</span><b>✓</b></div>
         </div>
       </div>
     </div>
